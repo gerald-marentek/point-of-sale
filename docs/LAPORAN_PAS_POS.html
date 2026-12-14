@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Penilaian Akhir Semester — KasirKu POS</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 16mm 18mm 16mm;
+    @bottom-left {
+      content: "Laporan Penilaian Akhir Semester Berbasis Proyek — XII PPLG";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "Halaman " counter(page) " dari " counter(pages);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .doc-header {
+    border-bottom: 2.5px solid #0f2d52;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+
+  .doc-eyebrow {
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #1d4ed8;
+    text-transform: uppercase;
+    text-align: left;
+    margin: 0 0 4px 0;
+  }
+
+  .doc-title {
+    font-size: 18pt;
+    font-weight: 800;
+    color: #0f172a;
+    text-align: left;
+    margin: 0 0 6px 0;
+    line-height: 1.2;
+  }
+
+  .doc-subtitle {
+    font-size: 10pt;
+    color: #475569;
+    text-align: left;
+    margin: 0;
+  }
+
+  h1 {
+    font-size: 13pt;
+    font-weight: 800;
+    color: #0f2d52;
+    margin: 22px 0 10px 0;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid #cbd5e1;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  h2 {
+    font-size: 11.2pt;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin: 16px 0 8px 0;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  h3 {
+    font-size: 10.3pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 13px 0 6px 0;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 9px 0;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin: 4px 0 10px 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 14px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 8.8pt;
+    line-height: 1.4;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  th {
+    background-color: #0f2d52;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 8px;
+    border: 1px solid #0f2d52;
+  }
+
+  td {
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8.5pt;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  pre {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3.5px solid #0f2d52;
+    border-radius: 5px;
+    padding: 10px 12px;
+    margin: 10px 0 14px 0;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    word-break: break-word;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  pre code {
+    background: transparent;
+    padding: 0;
+    font-size: 8pt;
+    line-height: 1.45;
+  }
+
+  figure.screenshot-figure {
+    margin: 10px 0 16px 0;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    text-align: center;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  figure.screenshot-figure img {
+    display: block;
+    max-width: 100%;
+    max-height: 360px;
+    width: auto;
+    height: auto;
+    margin: 0 auto 6px auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+  }
+
+  figure.diagram-figure {
+    margin: 10px 0 16px 0;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    text-align: center;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  figcaption {
+    font-size: 8.5pt;
+    font-style: italic;
+    color: #475569;
+    margin-top: 4px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <p class="doc-eyebrow">SMK KONSENTRASI KEAHLIAN PPLG • TAHUN AJARAN 2026/2027</p>
+    <p class="doc-title">LAPORAN PENILAIAN AKHIR SEMESTER (PROJECT-BASED)</p>
+    <p class="doc-subtitle">Dokumentasi Pengembangan Aplikasi Web Berbasis Proyek PKL: Analisis Sistem, Desain, Implementasi, dan Pengujian</p>
+  </div>
+
+  <h2>A. IDENTITAS PROYEK &amp; PENYUSUN</h2>
+<table>
+<thead>
+<tr>
+<th>Komponen Identitas</th>
+<th>Keterangan Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Judul Aplikasi / Proyek</strong></td>
+<td>Aplikasi Point of Sale (POS) Retail &amp; Minimarket Berbasis Web (<em>KasirKu POS</em>)</td>
+</tr>
+<tr>
+<td><strong>Sumber / Basis Proyek</strong></td>
+<td>Proyek Aplikasi Web PKL (Lanjutan / Penyempurnaan Mandiri)</td>
+</tr>
+<tr>
+<td><strong>Mata Pelajaran</strong></td>
+<td>Konsentrasi Keahlian PPLG — Penilaian Akhir Semester (Project-Based)</td>
+</tr>
+<tr>
+<td><strong>Stack Teknologi</strong></td>
+<td>HTML5, CSS3 (Tailwind CSS v4), TypeScript, React 18, Inertia.js v2, Zustand, Recharts, ExcelJS, PHP 8.2, Laravel 12, DomPDF, MySQL 8.0</td>
+</tr>
+<tr>
+<td><strong>Nama Siswa / Developer</strong></td>
+<td><code>[Diisi sendiri]</code></td>
+</tr>
+<tr>
+<td><strong>NIS / NISN</strong></td>
+<td><code>[Diisi sendiri]</code></td>
+</tr>
+<tr>
+<td><strong>Kelas / Fase</strong></td>
+<td><code>[Diisi sendiri]</code></td>
+</tr>
+<tr>
+<td><strong>Guru Pengampu / Penguji</strong></td>
+<td><code>[Diisi sendiri]</code></td>
+</tr>
+<tr>
+<td><strong>Satuan Pendidikan</strong></td>
+<td><code>[Diisi sendiri]</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>B. RINGKASAN EKSEKUTIF (ABSTRAK)</h2>
+<p>Pengelolaan operasional toko retail secara manual membuat pencatatan transaksi, pembaruan stok barang, dan penyusunan laporan penjualan berjalan secara terpisah serta belum terintegrasi dalam satu sistem. Sebagai solusi, dikembangkan aplikasi web <strong>KasirKu POS</strong> yang mendukung dua peran pengguna, yaitu <strong>Admin</strong> dan <strong>Kasir</strong>, dengan pembatasan hak akses berbasis <em>role</em> (RBAC). Aplikasi dibangun menggunakan <strong>Laravel 12 (PHP 8.2)</strong>, <strong>Inertia.js</strong>, <strong>React (TypeScript)</strong>, <strong>Tailwind CSS</strong>, dan <strong>MySQL 8.0</strong>, mencakup transaksi kasir cepat siap <em>barcode</em>, pembaruan stok otomatis, struk thermal 58mm/80mm, pembatalan, retur barang, laporan laba kotor, ekspor PDF/Excel, pengaturan toko, serta audit log. Hasil pengujian akhir menunjukkan tingkat kelulusan <strong>100%</strong> pada 16 skenario <em>Black Box Testing</em> dan 10 <em>suite</em> uji otomatis PHPUnit.</p>
+<hr />
+<h1>BAB I. ANALISIS SISTEM (REQUIREMENT &amp; PROBLEM ANALYSIS)</h1>
+<p>Tahap analisis sistem bertujuan mengidentifikasi akar permasalahan pada proses bisnis studi kasus proyek, menentukan aktor pengguna, menetapkan batasan ruang lingkup pengembangan, serta merumuskan spesifikasi kebutuhan perangkat lunak (SRS) secara mandiri.</p>
+<h2>1.1 Ringkasan Permasalahan &amp; Solusi</h2>
+<table>
+<thead>
+<tr>
+<th>Aspek Analisis</th>
+<th>Uraian Kondisi &amp; Analisis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kondisi Saat Ini (As-Is)</strong></td>
+<td>Pencatatan transaksi penjualan, data produk/stok, dan rekap laporan masih dilakukan secara manual dan terpisah.</td>
+</tr>
+<tr>
+<td><strong>Permasalahan Utama</strong></td>
+<td>Belum tersedianya sistem terpusat yang menghubungkan transaksi penjualan, pembaruan stok otomatis, pencatatan riwayat kasir, dan pembuatan laporan secara langsung.</td>
+</tr>
+<tr>
+<td><strong>Pihak Terdampak</strong></td>
+<td>Admin dan Kasir.</td>
+</tr>
+<tr>
+<td><strong>Dampak Operasional</strong></td>
+<td>Perubahan stok dan rekap laporan penjualan harus dicatat ulang secara manual setelah transaksi, serta penelusuran riwayat transaksi belum terstruktur.</td>
+</tr>
+<tr>
+<td><strong>Solusi yang Diusulkan (To-Be)</strong></td>
+<td>Membangun aplikasi web <strong>KasirKu POS</strong> berbasis <strong>Laravel 12, Inertia.js (React TypeScript), dan MySQL</strong> yang mengintegrasikan data produk, transaksi kasir, pembaruan stok otomatis, cetak struk thermal, pembatalan/retur barang, serta laporan penjualan otomatis.</td>
+</tr>
+</tbody>
+</table>
+<h2>1.2 Ruang Lingkup Proyek (Project Scope)</h2>
+<p><strong>Termasuk dalam Proyek (In Scope):</strong></p>
+<ul>
+<li>Autentikasi multi-role (Admin &amp; Kasir), pembatasan akses (<em>middleware</em> RBAC), pemblokiran akun nonaktif, dan halaman profil/ubah password.</li>
+<li>Dashboard Admin (KPI penjualan, transaksi, estimasi laba kotor hari ini, grafik penjualan periodik, produk terlaris, alert stok menipis/habis, transaksi terbaru, notifikasi pengajuan batal) dan Dashboard Kasir (ringkasan aktivitas pribadi).</li>
+<li>Manajemen Kategori Produk, Manajemen Produk (CRUD, SKU, barcode, harga beli &amp; jual, foto produk, <em>soft-deactivation</em>), Manajemen Stok (<code>Stock In</code>, <code>Stock Out</code>, <code>Adjustment</code>, serta riwayat pergerakan stok), dan Manajemen Pengguna (CRUD, ubah role, aktif/nonaktif, reset password).</li>
+<li>Halaman Mesin Kasir (POS) <em>split-screen</em> interaktif (pencarian cepat &amp; <em>barcode-ready</em>, <em>audio beep</em> opsional, keranjang <em>real-time</em>, pembayaran Tunai/QRIS/Transfer, kalkulasi kembalian &amp; tombol nominal cepat, pencegahan transaksi ganda dengan <code>idempotency_key</code>).</li>
+<li>Struk pembelian thermal (<code>58mm</code> dan <code>80mm</code>) siap cetak dan cetak ulang dari riwayat transaksi.</li>
+<li>Riwayat transaksi (seluruh toko untuk Admin; terisolasi per akun untuk Kasir), alur <strong>Pembatalan Transaksi</strong> (pengajuan oleh Kasir &amp; persetujuan/eksekusi oleh Admin dengan pengembalian stok otomatis), serta <strong>Retur Barang</strong> (validasi batas sisa retur, opsi barang layak jual kembali untuk menambah stok, dan penyesuaian nilai laporan).</li>
+<li>Laporan Penjualan lengkap (harian, mingguan, bulanan, rentang tanggal, filter kasir &amp; metode bayar, estimasi laba kotor berbasis <em>snapshot</em> harga beli/jual) beserta <strong>Ekspor PDF</strong> dan <strong>Ekspor Excel (<code>.xlsx</code>)</strong>.</li>
+<li><strong>Pengaturan Toko</strong> (identitas toko, logo, footer struk, batas min. stok default + <em>live preview</em> struk) dan <strong>Riwayat Aktivitas Sistem (Audit Log)</strong>.</li>
+</ul>
+<p><strong>Tidak Termasuk dalam Proyek (Out of Scope):</strong></p>
+<ul>
+<li>Sistem akuntansi pembukuan lengkap (<em>general ledger</em>, neraca, arus kas akuntansi).</li>
+<li>Manajemen penggajian (<em>payroll</em>) dan absensi karyawan.</li>
+<li>Integrasi <em>marketplace</em> eksternal dan layanan perbankan / <em>payment gateway</em> otomatis.</li>
+<li>Aplikasi <em>mobile native</em> (Android/iOS).</li>
+<li>Sistem <em>membership</em>, <em>loyalty points</em>, dan rekomendasi berbasis AI.</li>
+<li>Operasional multi-cabang (<em>single store</em> pada versi 1.0).</li>
+</ul>
+<h2>1.3 Identifikasi Aktor / Role Pengguna</h2>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Aktor / Role</th>
+<th>Deskripsi Peran</th>
+<th>Kebutuhan Utama Sistem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Admin</strong></td>
+<td>Pengelola utama yang memiliki kewenangan penuh mengatur operasional toko, data master, persediaan, keuangan, dan pengawasan kasir.</td>
+<td>Akses Dashboard Admin, CRUD Kategori &amp; Produk, kelola Stok &amp; riwayat mutasi, melihat seluruh riwayat transaksi, menyetujui/menolak/melakukan Pembatalan Transaksi, memproses Retur Barang, melihat &amp; mengekspor Laporan Penjualan (PDF/Excel), kelola Akun Pengguna, Pengaturan Toko, dan memantau Log Aktivitas Sistem.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Kasir</strong></td>
+<td>Staf operasional garis depan yang bertugas melayani transaksi penjualan kepada pelanggan secara cepat dan akurat.</td>
+<td>Akses Dashboard Kasir (data pribadi), mencari/memindai produk, mengelola keranjang belanja, memproses pembayaran Tunai/QRIS/Transfer, mencetak &amp; melihat ulang struk pembelian, melihat riwayat transaksi miliknya sendiri, mengajukan pembatalan transaksi kepada Admin, serta mengelola profil &amp; password sendiri.</td>
+</tr>
+</tbody>
+</table>
+<h2>1.4 Spesifikasi Kebutuhan Perangkat Lunak (SRS)</h2>
+<h3>A. Kebutuhan Fungsional (Functional Requirements)</h3>
+<table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Role</th>
+<th>Kebutuhan Fungsional</th>
+<th>Prioritas</th>
+<th>Kriteria Penerimaan (Acceptance Criteria)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FR-01</strong></td>
+<td>Semua Role</td>
+<td>Autentikasi Login, Logout, Proteksi Role &amp; Profil</td>
+<td>Must</td>
+<td>Pengguna masuk dengan username/email &amp; password valid, akun nonaktif ditolak, diarahkan otomatis sesuai role, akses lintas role ditolak (HTTP 403), dan pengguna dapat melihat profil serta mengubah password sendiri.</td>
+</tr>
+<tr>
+<td><strong>FR-02</strong></td>
+<td>Admin</td>
+<td>Dashboard Admin</td>
+<td>Must</td>
+<td>Menampilkan penjualan hari ini, estimasi laba kotor, jumlah transaksi, total produk, alert stok menipis/habis, produk terlaris, grafik penjualan periodik (<code>7d</code>/<code>14d</code>/<code>30d</code>/<code>month</code>), transaksi terbaru, dan notifikasi pengajuan batal.</td>
+</tr>
+<tr>
+<td><strong>FR-03</strong></td>
+<td>Kasir</td>
+<td>Dashboard Kasir</td>
+<td>Must</td>
+<td>Menampilkan ringkasan penjualan, jumlah transaksi, dan item terjual hari ini khusus milik kasir yang sedang login, riwayat transaksi miliknya, serta tombol akses cepat ke Mesin Kasir (POS).</td>
+</tr>
+<tr>
+<td><strong>FR-04</strong></td>
+<td>Admin</td>
+<td>Manajemen Kategori Produk</td>
+<td>Must</td>
+<td>Admin dapat menampilkan daftar kategori beserta jumlah produk, mencari, menambah, mengubah, dan menghapus kategori hanya apabila tidak sedang digunakan produk.</td>
+</tr>
+<tr>
+<td><strong>FR-05</strong></td>
+<td>Admin</td>
+<td>Manajemen Produk</td>
+<td>Must</td>
+<td>Admin dapat menampilkan, mencari (nama/SKU/barcode), memfilter (kategori &amp; status stok), menambah/mengubah produk beserta foto opsional, kalkulasi laba live, dan menonaktifkan produk tanpa menghapus histori transaksi.</td>
+</tr>
+<tr>
+<td><strong>FR-06</strong></td>
+<td>Admin</td>
+<td>Manajemen Stok &amp; Riwayat Pergerakan</td>
+<td>Must</td>
+<td>Admin dapat melihat persediaan seluruh produk, menyaring produk menipis/habis, mencatat <code>Stock In</code>, <code>Stock Out</code>, dan <code>Adjustment</code> disertai alasan wajib, serta memantau riwayat perubahan stok (<code>stock_movements</code>).</td>
+</tr>
+<tr>
+<td><strong>FR-07</strong></td>
+<td>Kasir</td>
+<td>Transaksi Penjualan (POS)</td>
+<td>Must</td>
+<td>Kasir dapat mencari/memindai produk aktif (<code>F1</code>/<code>Enter</code>), menambah/mengubah/menghapus item keranjang, melihat perhitungan subtotal &amp; total otomatis, serta memproses checkout secara atomik.</td>
+</tr>
+<tr>
+<td><strong>FR-08</strong></td>
+<td>Kasir</td>
+<td>Pembayaran Multi-Metode</td>
+<td>Must</td>
+<td>Kasir dapat memilih metode <strong>Tunai</strong>, <strong>QRIS</strong>, atau <strong>Transfer Bank</strong>, memasukkan nominal tunai/referensi non-tunai, melihat validasi kecukupan bayar &amp; kembalian otomatis, dan mencegah transaksi ganda (<code>idempotency_key</code>).</td>
+</tr>
+<tr>
+<td><strong>FR-09</strong></td>
+<td>Kasir &amp; Admin</td>
+<td>Struk Pembelian Thermal (58mm/80mm)</td>
+<td>Must</td>
+<td>Menampilkan struk lengkap otomatis setelah pembayaran berhasil maupun dari riwayat transaksi, dengan pilihan lebar kertas thermal <code>58mm</code> dan <code>80mm</code> siap cetak.</td>
+</tr>
+<tr>
+<td><strong>FR-10</strong></td>
+<td>Kasir &amp; Admin</td>
+<td>Riwayat Transaksi Terisolasi</td>
+<td>Must</td>
+<td>Admin dapat mencari &amp; memfilter seluruh transaksi toko (nomor, tanggal, kasir, status); Kasir hanya dapat melihat daftar &amp; detail transaksi miliknya sendiri (akses milik kasir lain ditolak 403).</td>
+</tr>
+<tr>
+<td><strong>FR-11</strong></td>
+<td>Kasir &amp; Admin</td>
+<td>Pembatalan Transaksi</td>
+<td>Should</td>
+<td>Kasir dapat mengajukan pembatalan transaksi disertai alasan; Admin dapat menolak pengajuan, menyetujui, atau membatalkan langsung. Data tidak dihapus dari DB, pembayaran menjadi <code>refunded</code>, dan sisa stok dikembalikan otomatis.</td>
+</tr>
+<tr>
+<td><strong>FR-12</strong></td>
+<td>Admin</td>
+<td>Retur Barang</td>
+<td>Should</td>
+<td>Admin dapat mencari transaksi selesai, memilih produk &amp; jumlah retur (maksimal sisa belum diretur), menentukan status layak jual (menambah stok otomatis) atau rusak (tanpa tambah stok), dan mencatat nilai refund.</td>
+</tr>
+<tr>
+<td><strong>FR-13</strong></td>
+<td>Admin</td>
+<td>Laporan Penjualan &amp; Ekspor PDF/Excel</td>
+<td>Must</td>
+<td>Admin dapat memfilter laporan harian/mingguan/bulanan/rentang tanggal, per kasir, dan per metode bayar; menampilkan bruto, retur, pendapatan bersih, estimasi laba kotor, grafik, produk terlaris, serta ekspor <strong>PDF</strong> dan <strong>Excel (<code>.xlsx</code>)</strong>.</td>
+</tr>
+<tr>
+<td><strong>FR-14</strong></td>
+<td>Admin</td>
+<td>Manajemen Pengguna</td>
+<td>Must</td>
+<td>Admin dapat menampilkan, mencari, menambah, mengubah data &amp; role, mengaktifkan/menonaktifkan akun (selain akun sendiri), serta mereset password pengguna.</td>
+</tr>
+<tr>
+<td><strong>FR-15</strong></td>
+<td>Admin</td>
+<td>Pengaturan Toko</td>
+<td>Should</td>
+<td>Admin dapat mengubah nama toko, alamat, nomor telepon, logo toko, pesan footer struk, dan batas minimum stok default disertai pratinjau langsung (<em>live preview</em>) struk thermal.</td>
+</tr>
+<tr>
+<td><strong>FR-16</strong></td>
+<td>Admin</td>
+<td>Riwayat Aktivitas Sistem (<em>Audit Log</em>)</td>
+<td>Should</td>
+<td>Sistem otomatis merekam aktivitas penting (login/logout, CRUD produk/kategori/user, mutasi stok, transaksi, pembatalan, retur, perubahan pengaturan) dan Admin dapat memfilternya berdasarkan modul, pengguna, dan tanggal.</td>
+</tr>
+</tbody>
+</table>
+<h3>B. Kebutuhan Non-Fungsional (Non-Functional Requirements)</h3>
+<table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Kategori</th>
+<th>Spesifikasi &amp; Standar Teknis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NFR-01</strong></td>
+<td><strong>Keamanan (Security)</strong></td>
+<td>Password wajib dienkripsi menggunakan <em>bcrypt hashing</em> (<code>Hash::make()</code>). Seluruh halaman internal dilindungi <em>session guard</em> Laravel (<code>auth</code>), pengecekan status aktif (<code>active</code>), pembatasan role (<code>role:admin</code>/<code>role:kasir</code>), proteksi CSRF token, serta validasi ketat di sisi server.</td>
+</tr>
+<tr>
+<td><strong>NFR-02</strong></td>
+<td><strong>Keandalan &amp; Integritas Data (Reliability &amp; Integrity)</strong></td>
+<td>Proses checkout, pembatalan, dan retur wajib berjalan dalam transaksi basis data ACID (<code>DB::transaction</code>) dengan penguncian baris (<code>SELECT ... FOR UPDATE</code>) guna mencegah stok minus saat multi-kasir aktif bersamaan. Dilengkapi <code>idempotency_key</code> (<code>UNIQUE</code>) untuk mencegah transaksi ganda serta <em>snapshot</em> harga beli &amp; jual pada detail transaksi.</td>
+</tr>
+<tr>
+<td><strong>NFR-03</strong></td>
+<td><strong>Performa (Performance)</strong></td>
+<td>Navigasi antarmuka menggunakan arsitektur SPA (<em>Single Page Application</em>) berbasis Inertia.js + React sehingga perpindahan halaman, pencarian produk, dan perhitungan keranjang berjalan instan tanpa <em>full-page reload</em>.</td>
+</tr>
+<tr>
+<td><strong>NFR-04</strong></td>
+<td><strong>Usabilitas (Usability)</strong></td>
+<td>Antarmuka responsif untuk desktop dan tablet, dilengkapi tema <em>Light/Dark Mode</em>, notifikasi <em>toast</em> interaktif, <em>keyboard shortcuts</em> kasir (<code>F1</code> cari/scan, <code>Enter</code> tambah item, <code>F2</code> bayar), serta umpan balik suara <em>beep</em> saat pemindaian produk.</td>
+</tr>
+<tr>
+<td><strong>NFR-05</strong></td>
+<td><strong>Auditabilitas (Auditability)</strong></td>
+<td>Data transaksi historis tidak boleh dihapus permanen. Setiap mutasi stok dicatat pada <code>stock_movements</code> (lengkap dengan stok sebelum/sesudah dan pelaku), dan seluruh aksi penting sistem terekam pada <code>activity_logs</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>BAB II. DESAIN SISTEM (SYSTEM &amp; DATABASE DESIGN)</h1>
+<h2>2.1 Arsitektur Struktur Folder Proyek</h2>
+<p>Aplikasi dibangun menggunakan arsitektur <strong>MVC + Service Layer</strong> pada Laravel 12 yang terhubung langsung dengan antarmuka <strong>React + TypeScript</strong> melalui Inertia.js:</p>
+<pre><code class="language-text">project-pkl-pointofsale2/
+├── app/
+│   ├── Enums/                    # RoleName, StockMovementType, TransactionStatus, PaymentMethod
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Auth/             # AuthController (Login &amp; Logout)
+│   │   │   ├── Admin/            # Dashboard, Product, Category, Stock, Transaction, Return, Report, User, StoreSetting, ActivityLog
+│   │   │   ├── Cashier/          # Dashboard, PosController, TransactionController
+│   │   │   └── ProfileController.php
+│   │   └── Middleware/           # HandleInertiaRequests, EnsureUserIsActive, EnsureUserHasRole
+│   ├── Models/                   # 12 Eloquent Models + relasi &amp; query scopes
+│   └── Services/                 # CheckoutService, StockService, ReportService, TransactionCancellationService, ReturnService
+├── database/
+│   ├── migrations/               # Skema 12 tabel relasional POS (InnoDB, PK/FK constraints)
+│   ├── seeders/                  # DatabaseSeeder (Role, User, Kategori, 21 Produk, StoreSetting, Histori 7 hari)
+│   └── kasirku_pos.sql           # File dump SQL basis data lengkap
+├── resources/
+│   ├── css/app.css               # Tailwind CSS v4, tema Light/Dark, &amp; CSS cetak struk thermal 58mm/80mm
+│   ├── js/
+│   │   ├── Components/           # Primitives UI (Button, Card, Modal, Badge, Pagination) &amp; ThermalReceipt
+│   │   ├── Layouts/AppLayout.tsx # Sidebar dinamis Admin/Kasir, live clock, &amp; theme toggle
+│   │   ├── Pages/                # Halaman Auth, Admin/*, Cashier/*, Transactions/Show, Profile/Show
+│   │   ├── lib/                  # utils.ts (formatRupiah, UUID) &amp; exportExcel.ts (ExcelJS multi-sheet)
+│   │   ├── stores/               # useCartStore.ts (Zustand state keranjang &amp; idempotencyKey)
+│   │   └── types/index.ts        # Definisi tipe TypeScript end-to-end
+│   └── views/
+│       ├── app.blade.php         # Root layout Inertia + Ziggy + Vite
+│       └── reports/sales-pdf.blade.php  # Template cetak laporan PDF (DomPDF)
+├── routes/web.php                # Definisi seluruh rute terproteksi middleware guest/auth/active/role
+└── tests/Feature/                # PosMvpTest.php &amp; Phase2EnhancementTest.php (PHPUnit)
+</code></pre>
+<h2>2.2 Alur Sistem (Flowchart)</h2>
+<figure class="diagram-figure">
+<svg viewBox="0 0 820 595" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:'Segoe UI',Arial,sans-serif;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Start -->
+  <rect x="345" y="10" width="130" height="32" rx="16" fill="#0f2d52" filter="url(#sh)"/>
+  <text x="410" y="30" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">MULAI</text>
+  <line x1="410" y1="42" x2="410" y2="62" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Login Input (Parallelogram) -->
+  <polygon points="300,64 532,64 516,100 284,100" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="408" y="80" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600">Input Username / Email</text>
+  <text x="408" y="94" text-anchor="middle" fill="#334155" font-size="10">&amp; Password (Halaman Login)</text>
+  <line x1="410" y1="100" x2="410" y2="122" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Decision: Valid & Active -->
+  <polygon points="410,124 522,158 410,192 298,158" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="410" y="155" text-anchor="middle" fill="#78350f" font-size="10.5" font-weight="700">Kredensial Valid</text>
+  <text x="410" y="169" text-anchor="middle" fill="#78350f" font-size="10">&amp; Akun Aktif?</text>
+
+  <!-- No branch -->
+  <line x1="522" y1="158" x2="590" y2="158" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="552" y="151" text-anchor="middle" fill="#dc2626" font-size="9.5" font-weight="700">Tidak</text>
+  <rect x="593" y="139" width="175" height="38" rx="7" fill="#fff1f2" stroke="#e11d48" stroke-width="1.4"/>
+  <text x="680" y="156" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="600">Tampilkan Pesan Error</text>
+  <text x="680" y="169" text-anchor="middle" fill="#be123c" font-size="9.5">(Tolak Login / Nonaktif)</text>
+  <polyline points="680,139 680,82 526,82" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+  <!-- Yes branch -->
+  <line x1="410" y1="192" x2="410" y2="218" stroke="#059669" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="424" y="209" fill="#059669" font-size="9.5" font-weight="700">Ya</text>
+
+  <!-- Decision: Role -->
+  <polygon points="410,220 510,250 410,280 310,250" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="410" y="248" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="700">Cek Role &amp;</text>
+  <text x="410" y="261" text-anchor="middle" fill="#065f46" font-size="10">Buat Sesi + Log</text>
+
+  <!-- LEFT BRANCH: ADMIN -->
+  <polyline points="310,250 185,250 185,286" fill="none" stroke="#1e40af" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="208" y="236" width="66" height="17" rx="4" fill="#dbeafe"/>
+  <text x="241" y="248" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="700">ADMIN</text>
+
+  <rect x="45" y="288" width="280" height="34" rx="7" fill="#0f2d52" filter="url(#sh)"/>
+  <text x="185" y="309" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Dashboard Admin (/admin/dashboard)</text>
+  <line x1="185" y1="322" x2="185" y2="342" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="35" y="344" width="300" height="96" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="185" y="362" text-anchor="middle" fill="#0f2d52" font-size="10.5" font-weight="700">Modul Manajemen Admin (RBAC)</text>
+  <text x="50" y="379" fill="#334155" font-size="9.5">• CRUD Kategori, Produk (+Foto), &amp; Pengguna</text>
+  <text x="50" y="394" fill="#334155" font-size="9.5">• Manajemen Stok (In/Out/Opname) &amp; Riwayat Mutasi</text>
+  <text x="50" y="409" fill="#334155" font-size="9.5">• Riwayat Transaksi, Pembatalan &amp; Retur Barang</text>
+  <text x="50" y="424" fill="#334155" font-size="9.5">• Laporan (Ekspor PDF/Excel), Pengaturan &amp; Audit Log</text>
+  <line x1="185" y1="440" x2="185" y2="462" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="55" y="464" width="260" height="36" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="185" y="480" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="700">Validasi Server &amp; Simpan ke MySQL</text>
+  <text x="185" y="493" text-anchor="middle" fill="#334155" font-size="9.2">(Rekam Stock Movements &amp; Activity Logs)</text>
+
+  <!-- RIGHT BRANCH: KASIR -->
+  <polyline points="510,250 625,250 625,286" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="542" y="236" width="66" height="17" rx="4" fill="#d1fae5"/>
+  <text x="575" y="248" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="700">KASIR</text>
+
+  <rect x="485" y="288" width="280" height="34" rx="7" fill="#059669" filter="url(#sh)"/>
+  <text x="625" y="309" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Dashboard Kasir &amp; Mesin Kasir (POS)</text>
+  <line x1="625" y1="322" x2="625" y2="342" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="475" y="344" width="300" height="52" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="625" y="362" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">Cari / Scan Barcode Produk &amp; Keranjang</text>
+  <text x="625" y="377" text-anchor="middle" fill="#334155" font-size="9.5">Pilih Metode Bayar (Tunai / QRIS / Transfer)</text>
+  <text x="625" y="390" text-anchor="middle" fill="#475569" font-size="9">+ Validasi Stok, Nominal Bayar &amp; Idempotency Key</text>
+  <line x1="625" y1="396" x2="625" y2="414" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="475" y="416" width="300" height="40" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="625" y="432" text-anchor="middle" fill="#065f46" font-size="10" font-weight="700">Checkout ACID + Row Lock (FOR UPDATE)</text>
+  <text x="625" y="446" text-anchor="middle" fill="#047857" font-size="9.2">Snapshot Harga Beli/Jual, Kurangi Stok &amp; Simpan</text>
+  <line x1="625" y1="456" x2="625" y2="470" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="495" y="472" width="260" height="30" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+  <text x="625" y="491" text-anchor="middle" fill="#166534" font-size="10" font-weight="700">Cetak Struk Thermal (58mm/80mm) &amp; Riwayat</text>
+
+  <!-- Converge to Logout & End -->
+  <polyline points="185,500 185,524 410,524 410,546" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <polyline points="625,502 625,524 410,524" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <rect x="295" y="548" width="230" height="34" rx="17" fill="#0f2d52" filter="url(#sh)"/>
+  <text x="410" y="569" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Logout (Hapus Sesi) → SELESAI</text>
+</svg>
+<figcaption>Gambar 2.0a — Flowchart Alur Sistem Autentikasi Multi-Role, Operasional Admin, dan Transaksi POS Kasir.</figcaption>
+</figure>
+<h2>2.3 Entity Relationship Diagram (ERD)</h2>
+<figure class="diagram-figure">
+<svg viewBox="0 0 860 610" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:'Segoe UI',Arial,sans-serif;">
+  <defs>
+    <filter id="cardSh" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <!-- Relationship Lines (drawn underneath cards) -->
+  <g stroke="#64748b" stroke-width="1.4" fill="none">
+    <!-- roles -> users -->
+    <line x1="165" y1="68" x2="215" y2="68"/>
+    <!-- users -> transactions -->
+    <line x1="380" y1="78" x2="430" y2="78"/>
+    <!-- users -> activity_logs -->
+    <polyline points="295,146 295,168 100,168 100,190"/>
+    <!-- categories -> products -->
+    <line x1="165" y1="395" x2="215" y2="395"/>
+    <!-- products -> stock_movements -->
+    <line x1="385" y1="380" x2="430" y2="380"/>
+    <!-- users -> stock_movements -->
+    <polyline points="335,146 335,342 430,342"/>
+    <!-- transactions -> transaction_details -->
+    <line x1="600" y1="95" x2="650" y2="95"/>
+    <!-- transactions -> payments -->
+    <polyline points="515,186 515,212 745,212 745,228"/>
+    <!-- products -> transaction_details -->
+    <polyline points="360,315 360,295 630,295 630,130 650,130"/>
+    <!-- transactions -> returns -->
+    <polyline points="480,186 480,235 430,235 430,485 450,485"/>
+    <!-- returns -> return_details -->
+    <line x1="615" y1="520" x2="650" y2="520"/>
+    <!-- transaction_details -> return_details -->
+    <polyline points="835,120 848,120 848,505 835,505"/>
+  </g>
+
+  <!-- Cardinality labels -->
+  <g font-size="8.5" font-weight="700" fill="#0f2d52">
+    <text x="172" y="63">1</text><text x="200" y="63">N</text>
+    <text x="386" y="73">1</text><text x="415" y="73">N</text>
+    <text x="172" y="390">1</text><text x="200" y="390">N</text>
+    <text x="392" y="375">1</text><text x="416" y="375">N</text>
+    <text x="606" y="90">1</text><text x="635" y="90">N</text>
+    <text x="622" y="515">1</text><text x="638" y="515">N</text>
+    <text x="750" y="222">1:1</text>
+  </g>
+
+  <!-- Helper function style cards: Row 1 -->
+  <!-- 1. roles -->
+  <g filter="url(#cardSh)">
+    <rect x="15" y="18" width="150" height="92" rx="6" fill="#ffffff" stroke="#0f2d52" stroke-width="1.3"/>
+    <rect x="15" y="18" width="150" height="24" rx="5" fill="#0f2d52"/>
+    <text x="90" y="34" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">roles</text>
+    <text x="23" y="56" fill="#059669" font-size="9" font-weight="700">PK id (BIGINT)</text>
+    <text x="23" y="71" fill="#334155" font-size="9">UK name (admin|kasir)</text>
+    <text x="23" y="85" fill="#334155" font-size="9">display_name</text>
+    <text x="23" y="99" fill="#64748b" font-size="8.5">description</text>
+  </g>
+
+  <!-- 2. users -->
+  <g filter="url(#cardSh)">
+    <rect x="215" y="18" width="165" height="128" rx="6" fill="#ffffff" stroke="#0f2d52" stroke-width="1.3"/>
+    <rect x="215" y="18" width="165" height="24" rx="5" fill="#0f2d52"/>
+    <text x="297" y="34" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">users</text>
+    <text x="223" y="56" fill="#059669" font-size="9" font-weight="700">PK id (BIGINT)</text>
+    <text x="223" y="70" fill="#1d4ed8" font-size="9" font-weight="700">FK role_id → roles.id</text>
+    <text x="223" y="84" fill="#334155" font-size="9">name</text>
+    <text x="223" y="98" fill="#334155" font-size="9">UK username / UK email</text>
+    <text x="223" y="112" fill="#334155" font-size="9">password (bcrypt)</text>
+    <text x="223" y="126" fill="#334155" font-size="9">is_active (BOOLEAN)</text>
+  </g>
+
+  <!-- 3. transactions -->
+  <g filter="url(#cardSh)">
+    <rect x="430" y="18" width="170" height="168" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <rect x="430" y="18" width="170" height="24" rx="5" fill="#059669"/>
+    <text x="515" y="34" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">transactions</text>
+    <text x="438" y="56" fill="#059669" font-size="9" font-weight="700">PK id (BIGINT)</text>
+    <text x="438" y="70" fill="#334155" font-size="9">UK transaction_number</text>
+    <text x="438" y="84" fill="#334155" font-size="9">UK idempotency_key</text>
+    <text x="438" y="98" fill="#1d4ed8" font-size="9" font-weight="700">FK cashier_id → users.id</text>
+    <text x="438" y="112" fill="#334155" font-size="9">total_items, subtotal</text>
+    <text x="438" y="126" fill="#334155" font-size="9">total_amount (BIGINT)</text>
+    <text x="438" y="140" fill="#334155" font-size="9">status (completed|cancel...)</text>
+    <text x="438" y="154" fill="#1d4ed8" font-size="8.8">FK cancelled_by → users.id</text>
+    <text x="438" y="168" fill="#64748b" font-size="8.5">cancel_reason, transacted_at</text>
+  </g>
+
+  <!-- 4. transaction_details -->
+  <g filter="url(#cardSh)">
+    <rect x="650" y="18" width="185" height="156" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+    <rect x="650" y="18" width="185" height="24" rx="5" fill="#059669"/>
+    <text x="742" y="34" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">transaction_details</text>
+    <text x="658" y="56" fill="#059669" font-size="9" font-weight="700">PK id (BIGINT)</text>
+    <text x="658" y="70" fill="#1d4ed8" font-size="9" font-weight="700">FK transaction_id</text>
+    <text x="658" y="84" fill="#1d4ed8" font-size="9" font-weight="700">FK product_id</text>
+    <text x="658" y="98" fill="#334155" font-size="8.8">product_name_snapshot</text>
+    <text x="658" y="112" fill="#334155" font-size="8.8">sku_snapshot, unit_snapshot</text>
+    <text x="658" y="126" fill="#b45309" font-size="8.8" font-weight="600">cost_price_snapshot</text>
+    <text x="658" y="140" fill="#b45309" font-size="8.8" font-weight="600">unit_price_snapshot</text>
+    <text x="658" y="154" fill="#334155" font-size="9">quantity, subtotal</text>
+  </g>
+
+  <!-- Row 2 -->
+  <!-- 5. activity_logs -->
+  <g filter="url(#cardSh)">
+    <rect x="15" y="190" width="175" height="114" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <rect x="15" y="190" width="175" height="24" rx="5" fill="#475569"/>
+    <text x="102" y="206" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">activity_logs</text>
+    <text x="23" y="228" fill="#059669" font-size="9" font-weight="700">PK id (BIGINT)</text>
+    <text x="23" y="242" fill="#1d4ed8" font-size="9">FK user_id → users.id</text>
+    <text x="23" y="256" fill="#334155" font-size="9">action, description</text>
+    <text x="23" y="270" fill="#334155" font-size="8.8">subject_type, subject_id</text>
+    <text x="23" y="284" fill="#64748b" font-size="8.5">properties (JSON), ip_address</text>
+  </g>
+
+  <!-- 6. payments -->
+  <g filter="url(#cardSh)">
+    <rect x="650" y="228" width="185" height="126" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+    <rect x="650" y="228" width="185" height="24" rx="5" fill="#0284c7"/>
+    <text x="742" y="244" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">payments</text>
+    <text x="658" y="266" fill="#059669" font-size="9" font-weight="700">PK id (BIGINT)</text>
+    <text x="658" y="280" fill="#1d4ed8" font-size="9" font-weight="700">FK transaction_id</text>
+    <text x="658" y="294" fill="#334155" font-size="9">payment_method (cash|qris|trf)</text>
+    <text x="658" y="308" fill="#334155" font-size="9">amount_paid, change_amount</text>
+    <text x="658" y="322" fill="#334155" font-size="8.8">reference_number</text>
+    <text x="658" y="336" fill="#64748b" font-size="8.8">status (paid|refunded), paid_at</text>
+  </g>
+
+  <!-- Row 3 -->
+  <!-- 7. categories -->
+  <g filter="url(#cardSh)">
+    <rect x="15" y="346" width="150" height="96" rx="6" fill="#ffffff" stroke="#0f2d52" stroke-width="1.3"/>
+    <rect x="15" y="346" width="150" height="24" rx="5" fill="#0f2d52"/>
+    <text x="90" y="362" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">categories</text>
+    <text x="23" y="384" fill="#059669" font-size="9" font-weight="700">PK id (BIGINT)</text>
+    <text x="23" y="398" fill="#334155" font-size="9">UK name</text>
+    <text x="23" y="412" fill="#334155" font-size="9">UK slug</text>
+    <text x="23" y="426" fill="#64748b" font-size="8.5">description (TEXT)</text>
+  </g>
+
+  <!-- 8. products -->
+  <g filter="url(#cardSh)">
+    <rect x="215" y="315" width="170" height="164" rx="6" fill="#ffffff" stroke="#0f2d52" stroke-width="1.5"/>
+    <rect x="215" y="315" width="170" height="24" rx="5" fill="#0f2d52"/>
+    <text x="300" y="331" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">products</text>
+    <text x="223" y="353" fill="#059669" font-size="9" font-weight="700">PK id (BIGINT)</text>
+    <text x="223" y="367" fill="#1d4ed8" font-size="9" font-weight="700">FK category_id → categories</text>
+    <text x="223" y="381" fill="#334155" font-size="9">name, unit</text>
+    <text x="223" y="395" fill="#334155" font-size="9">UK sku, UK barcode</text>
+    <text x="223" y="409" fill="#334155" font-size="9">cost_price, selling_price</text>
+    <text x="223" y="423" fill="#334155" font-size="9">stock, min_stock</text>
+    <text x="223" y="437" fill="#334155" font-size="9">image_path (nullable)</text>
+    <text x="223" y="451" fill="#334155" font-size="9">is_active (BOOLEAN)</text>
+  </g>
+
+  <!-- 9. stock_movements -->
+  <g filter="url(#cardSh)">
+    <rect x="430" y="315" width="185" height="130" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+    <rect x="430" y="315" width="185" height="24" rx="5" fill="#d97706"/>
+    <text x="522" y="331" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">stock_movements</text>
+    <text x="438" y="353" fill="#059669" font-size="9" font-weight="700">PK id (BIGINT)</text>
+    <text x="438" y="367" fill="#1d4ed8" font-size="9" font-weight="700">FK product_id, FK user_id</text>
+    <text x="438" y="381" fill="#334155" font-size="9">type (in|out|adj|sales|return)</text>
+    <text x="438" y="395" fill="#334155" font-size="9">quantity_change</text>
+    <text x="438" y="409" fill="#334155" font-size="9">stock_before, stock_after</text>
+    <text x="438" y="423" fill="#64748b" font-size="8.5">reference_type/id, reason</text>
+  </g>
+
+  <!-- Row 4 -->
+  <!-- 10. store_settings -->
+  <g filter="url(#cardSh)">
+    <rect x="15" y="480" width="190" height="114" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+    <rect x="15" y="480" width="190" height="24" rx="5" fill="#7c3aed"/>
+    <text x="110" y="496" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">store_settings</text>
+    <text x="23" y="518" fill="#059669" font-size="9" font-weight="700">PK id (BIGINT)</text>
+    <text x="23" y="532" fill="#334155" font-size="9">store_name, phone</text>
+    <text x="23" y="546" fill="#334155" font-size="9">address (Cimanggis, Depok)</text>
+    <text x="23" y="560" fill="#334155" font-size="9">logo_path, receipt_footer</text>
+    <text x="23" y="574" fill="#64748b" font-size="8.8">default_min_stock</text>
+  </g>
+
+  <!-- 11. returns -->
+  <g filter="url(#cardSh)">
+    <rect x="450" y="468" width="165" height="126" rx="6" fill="#ffffff" stroke="#e11d48" stroke-width="1.3"/>
+    <rect x="450" y="468" width="165" height="24" rx="5" fill="#e11d48"/>
+    <text x="532" y="484" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">returns</text>
+    <text x="458" y="506" fill="#059669" font-size="9" font-weight="700">PK id (BIGINT)</text>
+    <text x="458" y="520" fill="#334155" font-size="9">UK return_number</text>
+    <text x="458" y="534" fill="#1d4ed8" font-size="9" font-weight="700">FK transaction_id</text>
+    <text x="458" y="548" fill="#1d4ed8" font-size="9">FK processed_by → users</text>
+    <text x="458" y="562" fill="#334155" font-size="9">total_refund_amount</text>
+    <text x="458" y="576" fill="#64748b" font-size="8.5">reason, returned_at</text>
+  </g>
+
+  <!-- 12. return_details -->
+  <g filter="url(#cardSh)">
+    <rect x="650" y="468" width="185" height="126" rx="6" fill="#ffffff" stroke="#e11d48" stroke-width="1.3"/>
+    <rect x="650" y="468" width="185" height="24" rx="5" fill="#e11d48"/>
+    <text x="742" y="484" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">return_details</text>
+    <text x="658" y="506" fill="#059669" font-size="9" font-weight="700">PK id (BIGINT)</text>
+    <text x="658" y="520" fill="#1d4ed8" font-size="9" font-weight="700">FK return_id → returns</text>
+    <text x="658" y="534" fill="#1d4ed8" font-size="9" font-weight="700">FK transaction_detail_id</text>
+    <text x="658" y="548" fill="#1d4ed8" font-size="9">FK product_id → products</text>
+    <text x="658" y="562" fill="#334155" font-size="9">quantity, refund_subtotal</text>
+    <text x="658" y="576" fill="#b45309" font-size="8.8" font-weight="600">is_resellable (BOOLEAN)</text>
+  </g>
+</svg>
+<figcaption>Gambar 2.0b — Entity Relationship Diagram (ERD) 12 Tabel Relasional Basis Data kasirku_pos (InnoDB).</figcaption>
+</figure>
+<h2>2.4 Kamus Data (Data Dictionary)</h2>
+<table>
+<thead>
+<tr>
+<th>Nama Tabel</th>
+<th>Nama Field</th>
+<th>Tipe Data</th>
+<th>Length</th>
+<th>Keterangan &amp; Relasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>roles</strong></td>
+<td><code>id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Primary Key, Auto Increment.</td>
+</tr>
+<tr>
+<td><code>roles</code></td>
+<td><code>name</code></td>
+<td>VARCHAR</td>
+<td>50</td>
+<td>Unique, kode role (<code>admin</code>, <code>kasir</code>).</td>
+</tr>
+<tr>
+<td><code>roles</code></td>
+<td><code>display_name</code></td>
+<td>VARCHAR</td>
+<td>100</td>
+<td>Nama tampilan role (<code>Administrator</code>, <code>Kasir</code>).</td>
+</tr>
+<tr>
+<td><code>roles</code></td>
+<td><code>description</code></td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Nullable, deskripsi kewenangan role.</td>
+</tr>
+<tr>
+<td><code>roles</code></td>
+<td><code>created_at</code> / <code>updated_at</code></td>
+<td>TIMESTAMP</td>
+<td>-</td>
+<td>Waktu pembuatan &amp; pembaruan record.</td>
+</tr>
+<tr>
+<td><strong>users</strong></td>
+<td><code>id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Primary Key, Auto Increment.</td>
+</tr>
+<tr>
+<td><code>users</code></td>
+<td><code>role_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>roles.id</code> (RESTRICT).</td>
+</tr>
+<tr>
+<td><code>users</code></td>
+<td><code>name</code></td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Nama lengkap pengguna.</td>
+</tr>
+<tr>
+<td><code>users</code></td>
+<td><code>username</code></td>
+<td>VARCHAR</td>
+<td>60</td>
+<td>Unique, username untuk login.</td>
+</tr>
+<tr>
+<td><code>users</code></td>
+<td><code>email</code></td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Nullable, Unique, alamat email opsional.</td>
+</tr>
+<tr>
+<td><code>users</code></td>
+<td><code>password</code></td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Hash bcrypt kata sandi pengguna.</td>
+</tr>
+<tr>
+<td><code>users</code></td>
+<td><code>is_active</code></td>
+<td>TINYINT (BOOLEAN)</td>
+<td>1</td>
+<td>Status akun (<code>1</code> = aktif, <code>0</code> = nonaktif), Indexed.</td>
+</tr>
+<tr>
+<td><code>users</code></td>
+<td><code>remember_token</code></td>
+<td>VARCHAR</td>
+<td>100</td>
+<td>Nullable, token sesi <em>Remember Me</em>.</td>
+</tr>
+<tr>
+<td><code>users</code></td>
+<td><code>created_at</code> / <code>updated_at</code></td>
+<td>TIMESTAMP</td>
+<td>-</td>
+<td>Waktu pembuatan &amp; pembaruan akun.</td>
+</tr>
+<tr>
+<td><strong>categories</strong></td>
+<td><code>id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Primary Key, Auto Increment.</td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td><code>name</code></td>
+<td>VARCHAR</td>
+<td>100</td>
+<td>Unique, nama kategori produk.</td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td><code>slug</code></td>
+<td>VARCHAR</td>
+<td>120</td>
+<td>Unique, slug URL kategori.</td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td><code>description</code></td>
+<td>TEXT</td>
+<td>-</td>
+<td>Nullable, deskripsi kategori.</td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td><code>created_at</code> / <code>updated_at</code></td>
+<td>TIMESTAMP</td>
+<td>-</td>
+<td>Waktu pembuatan &amp; pembaruan kategori.</td>
+</tr>
+<tr>
+<td><strong>products</strong></td>
+<td><code>id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Primary Key, Auto Increment.</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>category_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>categories.id</code> (RESTRICT).</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>name</code></td>
+<td>VARCHAR</td>
+<td>160</td>
+<td>Nama produk, Indexed.</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>sku</code></td>
+<td>VARCHAR</td>
+<td>64</td>
+<td>Unique, kode SKU produk.</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>barcode</code></td>
+<td>VARCHAR</td>
+<td>64</td>
+<td>Nullable, Unique, kode barcode EAN/SKU.</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>cost_price</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Harga beli / HPP satuan (Rupiah).</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>selling_price</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Harga jual satuan (<code>&gt; 0</code>, Rupiah).</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>stock</code></td>
+<td>INT</td>
+<td>11</td>
+<td>Jumlah stok tersedia saat ini, Indexed.</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>min_stock</code></td>
+<td>INT</td>
+<td>11</td>
+<td>Ambang batas peringatan stok menipis (default <code>5</code>).</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>unit</code></td>
+<td>VARCHAR</td>
+<td>32</td>
+<td>Satuan produk (<code>pcs</code>, <code>botol</code>, <code>pack</code>, <code>pouch</code>, dll).</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>image_path</code></td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Nullable, lokasi file foto produk di <code>storage/public</code>.</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>is_active</code></td>
+<td>TINYINT (BOOLEAN)</td>
+<td>1</td>
+<td>Status jual produk (<code>1</code> = aktif, <code>0</code> = nonaktif).</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>created_at</code> / <code>updated_at</code></td>
+<td>TIMESTAMP</td>
+<td>-</td>
+<td>Waktu pembuatan &amp; pembaruan produk.</td>
+</tr>
+<tr>
+<td><strong>stock_movements</strong></td>
+<td><code>id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Primary Key, Auto Increment.</td>
+</tr>
+<tr>
+<td><code>stock_movements</code></td>
+<td><code>product_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>products.id</code> (RESTRICT).</td>
+</tr>
+<tr>
+<td><code>stock_movements</code></td>
+<td><code>user_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>users.id</code> (pelaku perubahan).</td>
+</tr>
+<tr>
+<td><code>stock_movements</code></td>
+<td><code>type</code></td>
+<td>VARCHAR</td>
+<td>24</td>
+<td>Jenis mutasi (<code>stock_in</code>, <code>stock_out</code>, <code>adjustment</code>, <code>sales</code>, <code>return</code>).</td>
+</tr>
+<tr>
+<td><code>stock_movements</code></td>
+<td><code>quantity_change</code></td>
+<td>INT</td>
+<td>11</td>
+<td>Selisih perubahan stok (positif/negatif).</td>
+</tr>
+<tr>
+<td><code>stock_movements</code></td>
+<td><code>stock_before</code></td>
+<td>INT</td>
+<td>11</td>
+<td>Saldo stok sebelum perubahan.</td>
+</tr>
+<tr>
+<td><code>stock_movements</code></td>
+<td><code>stock_after</code></td>
+<td>INT</td>
+<td>11</td>
+<td>Saldo stok sesudah perubahan.</td>
+</tr>
+<tr>
+<td><code>stock_movements</code></td>
+<td><code>reference_type</code></td>
+<td>VARCHAR</td>
+<td>40</td>
+<td>Nullable, referensi sumber (<code>transaction</code>, <code>return</code>, <code>transaction_cancel</code>).</td>
+</tr>
+<tr>
+<td><code>stock_movements</code></td>
+<td><code>reference_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Nullable, ID entitas referensi terkait.</td>
+</tr>
+<tr>
+<td><code>stock_movements</code></td>
+<td><code>reason</code></td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Alasan perubahan stok (wajib).</td>
+</tr>
+<tr>
+<td><code>stock_movements</code></td>
+<td><code>created_at</code></td>
+<td>TIMESTAMP</td>
+<td>-</td>
+<td>Waktu terjadinya pergerakan stok, Indexed.</td>
+</tr>
+<tr>
+<td><strong>transactions</strong></td>
+<td><code>id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Primary Key, Auto Increment.</td>
+</tr>
+<tr>
+<td><code>transactions</code></td>
+<td><code>transaction_number</code></td>
+<td>VARCHAR</td>
+<td>40</td>
+<td>Unique, format <code>TRX-YYYYMMDD-0001</code>.</td>
+</tr>
+<tr>
+<td><code>transactions</code></td>
+<td><code>idempotency_key</code></td>
+<td>VARCHAR</td>
+<td>64</td>
+<td>Unique UUID dari frontend untuk mencegah double-submit.</td>
+</tr>
+<tr>
+<td><code>transactions</code></td>
+<td><code>cashier_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>users.id</code> (kasir pemroses).</td>
+</tr>
+<tr>
+<td><code>transactions</code></td>
+<td><code>total_items</code></td>
+<td>INT UNSIGNED</td>
+<td>10</td>
+<td>Total kuantitas barang dalam transaksi.</td>
+</tr>
+<tr>
+<td><code>transactions</code></td>
+<td><code>subtotal</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Subtotal keseluruhan barang (Rupiah).</td>
+</tr>
+<tr>
+<td><code>transactions</code></td>
+<td><code>total_amount</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Total akhir yang harus dibayar (Rupiah).</td>
+</tr>
+<tr>
+<td><code>transactions</code></td>
+<td><code>status</code></td>
+<td>VARCHAR</td>
+<td>24</td>
+<td>Status (<code>completed</code>, <code>cancel_requested</code>, <code>cancelled</code>).</td>
+</tr>
+<tr>
+<td><code>transactions</code></td>
+<td><code>cancel_reason</code></td>
+<td>TEXT</td>
+<td>-</td>
+<td>Nullable, alasan pengajuan/eksekusi pembatalan.</td>
+</tr>
+<tr>
+<td><code>transactions</code></td>
+<td><code>cancelled_by</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Nullable, FK merujuk ke <code>users.id</code> (Admin pembatal).</td>
+</tr>
+<tr>
+<td><code>transactions</code></td>
+<td><code>cancelled_at</code></td>
+<td>TIMESTAMP</td>
+<td>-</td>
+<td>Nullable, waktu transaksi dibatalkan.</td>
+</tr>
+<tr>
+<td><code>transactions</code></td>
+<td><code>transacted_at</code></td>
+<td>TIMESTAMP</td>
+<td>-</td>
+<td>Waktu transaksi berhasil diproses, Indexed.</td>
+</tr>
+<tr>
+<td><code>transactions</code></td>
+<td><code>created_at</code> / <code>updated_at</code></td>
+<td>TIMESTAMP</td>
+<td>-</td>
+<td>Timestamp sistem record transaksi.</td>
+</tr>
+<tr>
+<td><strong>transaction_details</strong></td>
+<td><code>id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Primary Key, Auto Increment.</td>
+</tr>
+<tr>
+<td><code>transaction_details</code></td>
+<td><code>transaction_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>transactions.id</code> (RESTRICT).</td>
+</tr>
+<tr>
+<td><code>transaction_details</code></td>
+<td><code>product_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>products.id</code> (RESTRICT).</td>
+</tr>
+<tr>
+<td><code>transaction_details</code></td>
+<td><code>product_name_snapshot</code></td>
+<td>VARCHAR</td>
+<td>160</td>
+<td>Snapshot nama produk saat transaksi terjadi.</td>
+</tr>
+<tr>
+<td><code>transaction_details</code></td>
+<td><code>sku_snapshot</code></td>
+<td>VARCHAR</td>
+<td>64</td>
+<td>Snapshot SKU produk saat transaksi terjadi.</td>
+</tr>
+<tr>
+<td><code>transaction_details</code></td>
+<td><code>unit_snapshot</code></td>
+<td>VARCHAR</td>
+<td>32</td>
+<td>Snapshot satuan produk.</td>
+</tr>
+<tr>
+<td><code>transaction_details</code></td>
+<td><code>cost_price_snapshot</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Snapshot harga beli saat transaksi (untuk laba kotor akurat).</td>
+</tr>
+<tr>
+<td><code>transaction_details</code></td>
+<td><code>unit_price_snapshot</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Snapshot harga jual satuan saat transaksi.</td>
+</tr>
+<tr>
+<td><code>transaction_details</code></td>
+<td><code>quantity</code></td>
+<td>INT UNSIGNED</td>
+<td>10</td>
+<td>Jumlah unit produk dibeli.</td>
+</tr>
+<tr>
+<td><code>transaction_details</code></td>
+<td><code>subtotal</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td><code>unit_price_snapshot × quantity</code>.</td>
+</tr>
+<tr>
+<td><strong>payments</strong></td>
+<td><code>id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Primary Key, Auto Increment.</td>
+</tr>
+<tr>
+<td><code>payments</code></td>
+<td><code>transaction_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>transactions.id</code> (RESTRICT).</td>
+</tr>
+<tr>
+<td><code>payments</code></td>
+<td><code>payment_method</code></td>
+<td>VARCHAR</td>
+<td>24</td>
+<td>Metode bayar (<code>cash</code>, <code>qris</code>, <code>transfer</code>).</td>
+</tr>
+<tr>
+<td><code>payments</code></td>
+<td><code>amount_paid</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Nominal uang diterima (Rupiah).</td>
+</tr>
+<tr>
+<td><code>payments</code></td>
+<td><code>change_amount</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Uang kembalian untuk pembayaran tunai (Rupiah).</td>
+</tr>
+<tr>
+<td><code>payments</code></td>
+<td><code>reference_number</code></td>
+<td>VARCHAR</td>
+<td>100</td>
+<td>Nullable, nomor referensi/catatan QRIS atau transfer.</td>
+</tr>
+<tr>
+<td><code>payments</code></td>
+<td><code>status</code></td>
+<td>VARCHAR</td>
+<td>24</td>
+<td>Status pembayaran (<code>paid</code>, <code>refunded</code>).</td>
+</tr>
+<tr>
+<td><code>payments</code></td>
+<td><code>paid_at</code></td>
+<td>TIMESTAMP</td>
+<td>-</td>
+<td>Waktu pembayaran dikonfirmasi.</td>
+</tr>
+<tr>
+<td><strong>returns</strong></td>
+<td><code>id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Primary Key, Auto Increment.</td>
+</tr>
+<tr>
+<td><code>returns</code></td>
+<td><code>return_number</code></td>
+<td>VARCHAR</td>
+<td>40</td>
+<td>Unique, format <code>RET-YYYYMMDD-0001</code>.</td>
+</tr>
+<tr>
+<td><code>returns</code></td>
+<td><code>transaction_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>transactions.id</code> (transaksi asal).</td>
+</tr>
+<tr>
+<td><code>returns</code></td>
+<td><code>processed_by</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>users.id</code> (Admin pemroses).</td>
+</tr>
+<tr>
+<td><code>returns</code></td>
+<td><code>reason</code></td>
+<td>TEXT</td>
+<td>-</td>
+<td>Alasan retur barang.</td>
+</tr>
+<tr>
+<td><code>returns</code></td>
+<td><code>total_refund_amount</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Total nilai pengembalian dana (Rupiah).</td>
+</tr>
+<tr>
+<td><code>returns</code></td>
+<td><code>returned_at</code></td>
+<td>TIMESTAMP</td>
+<td>-</td>
+<td>Waktu retur diproses.</td>
+</tr>
+<tr>
+<td><strong>return_details</strong></td>
+<td><code>id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Primary Key, Auto Increment.</td>
+</tr>
+<tr>
+<td><code>return_details</code></td>
+<td><code>return_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>returns.id</code>.</td>
+</tr>
+<tr>
+<td><code>return_details</code></td>
+<td><code>transaction_detail_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>transaction_details.id</code>.</td>
+</tr>
+<tr>
+<td><code>return_details</code></td>
+<td><code>product_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Foreign Key merujuk ke <code>products.id</code>.</td>
+</tr>
+<tr>
+<td><code>return_details</code></td>
+<td><code>quantity</code></td>
+<td>INT UNSIGNED</td>
+<td>10</td>
+<td>Jumlah item yang diretur.</td>
+</tr>
+<tr>
+<td><code>return_details</code></td>
+<td><code>refund_subtotal</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Nilai refund item (<code>unit_price_snapshot × quantity</code>).</td>
+</tr>
+<tr>
+<td><code>return_details</code></td>
+<td><code>is_resellable</code></td>
+<td>TINYINT (BOOLEAN)</td>
+<td>1</td>
+<td><code>1</code> = layak jual kembali (tambah stok), <code>0</code> = rusak.</td>
+</tr>
+<tr>
+<td><strong>store_settings</strong></td>
+<td><code>id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Primary Key, Auto Increment.</td>
+</tr>
+<tr>
+<td><code>store_settings</code></td>
+<td><code>store_name</code></td>
+<td>VARCHAR</td>
+<td>150</td>
+<td>Nama toko yang tampil di aplikasi, struk, dan PDF.</td>
+</tr>
+<tr>
+<td><code>store_settings</code></td>
+<td><code>address</code></td>
+<td>TEXT</td>
+<td>-</td>
+<td>Nullable, alamat toko (<code>Cimanggis, Depok</code>).</td>
+</tr>
+<tr>
+<td><code>store_settings</code></td>
+<td><code>phone</code></td>
+<td>VARCHAR</td>
+<td>40</td>
+<td>Nullable, nomor telepon toko.</td>
+</tr>
+<tr>
+<td><code>store_settings</code></td>
+<td><code>logo_path</code></td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Nullable, path file logo toko.</td>
+</tr>
+<tr>
+<td><code>store_settings</code></td>
+<td><code>receipt_footer</code></td>
+<td>TEXT</td>
+<td>-</td>
+<td>Nullable, pesan penutup pada struk pembelian.</td>
+</tr>
+<tr>
+<td><code>store_settings</code></td>
+<td><code>default_min_stock</code></td>
+<td>INT UNSIGNED</td>
+<td>10</td>
+<td>Nilai default batas minimum stok produk.</td>
+</tr>
+<tr>
+<td><strong>activity_logs</strong></td>
+<td><code>id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Primary Key, Auto Increment.</td>
+</tr>
+<tr>
+<td><code>activity_logs</code></td>
+<td><code>user_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Nullable, Foreign Key merujuk ke <code>users.id</code> (SET NULL).</td>
+</tr>
+<tr>
+<td><code>activity_logs</code></td>
+<td><code>action</code></td>
+<td>VARCHAR</td>
+<td>80</td>
+<td>Kode aktivitas (<code>auth.login</code>, <code>transaction.completed</code>, dll).</td>
+</tr>
+<tr>
+<td><code>activity_logs</code></td>
+<td><code>subject_type</code></td>
+<td>VARCHAR</td>
+<td>80</td>
+<td>Nullable, nama model entitas terdampak.</td>
+</tr>
+<tr>
+<td><code>activity_logs</code></td>
+<td><code>subject_id</code></td>
+<td>BIGINT UNSIGNED</td>
+<td>20</td>
+<td>Nullable, ID entitas terdampak.</td>
+</tr>
+<tr>
+<td><code>activity_logs</code></td>
+<td><code>description</code></td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Deskripsi ringkas aktivitas pengguna.</td>
+</tr>
+<tr>
+<td><code>activity_logs</code></td>
+<td><code>properties</code></td>
+<td>JSON</td>
+<td>-</td>
+<td>Nullable, detail metadata/snapshot perubahan.</td>
+</tr>
+<tr>
+<td><code>activity_logs</code></td>
+<td><code>ip_address</code></td>
+<td>VARCHAR</td>
+<td>45</td>
+<td>Nullable, alamat IP pengguna.</td>
+</tr>
+<tr>
+<td><code>activity_logs</code></td>
+<td><code>created_at</code></td>
+<td>TIMESTAMP</td>
+<td>-</td>
+<td>Waktu kejadian aktivitas, Indexed.</td>
+</tr>
+</tbody>
+</table>
+<h2>2.5 Perancangan Antarmuka (Wireframe / Mockup UI)</h2>
+<h3>A. Panduan Sistem Desain (<em>Design System</em>)</h3>
+<table>
+<thead>
+<tr>
+<th>Elemen Desain</th>
+<th>Standar Penerapan pada KasirKu POS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Palet Warna</strong></td>
+<td>Primer: <strong>Emerald (<code>#059669</code> / <code>#10B981</code>)</strong> untuk aksi utama &amp; transaksi; Netral: <strong>Slate (<code>#F8FAFC</code>–<code>#0F172A</code>)</strong>; Semantik: <strong>Amber</strong> (stok menipis / pengajuan batal), <strong>Rose</strong> (stok habis / pembatalan / retur), <strong>Sky &amp; Violet</strong> (QRIS / Transfer / role badge).</td>
+</tr>
+<tr>
+<td><strong>Tipografi</strong></td>
+<td><strong>Plus Jakarta Sans</strong> untuk antarmuka utama dan <strong>JetBrains Mono (<code>tabular-nums</code>)</strong> untuk nominal Rupiah, kode SKU, nomor transaksi, barcode, dan cetak struk thermal agar angka selalu sejajar.</td>
+</tr>
+<tr>
+<td><strong>Tata Letak &amp; Responsivitas</strong></td>
+<td>Sidebar navigasi tetap (<code>w-64</code>) pada desktop dan <em>slide-over drawer</em> pada tablet/mobile; halaman POS memakai <em>split-screen</em> 8:4 kolom dengan <em>independent scrolling</em>.</td>
+</tr>
+<tr>
+<td><strong>Tema Tampilan</strong></td>
+<td>Mendukung <strong>Light Mode</strong> dan <strong>Dark Mode</strong> yang tersimpan di <code>localStorage</code> dengan tombol pengubah tema di pojok kanan atas.</td>
+</tr>
+</tbody>
+</table>
+<h3>B. Rancangan Antarmuka Seluruh Halaman Utama (12 Layar)</h3>
+<p>Berikut rancangan tampilan antarmuka menyeluruh untuk seluruh peran dan modul utama pada aplikasi <strong>KasirKu POS</strong>:</p>
+<figure class="screenshot-figure"><img src="images/01_login.png" alt="Gambar 2.1 Rancangan Halaman Login" /><figcaption>Gambar 2.1 — Rancangan Halaman Login Split-Screen (Panel Identitas Toko Kiri + Formulir Autentikasi Kanan).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/02_admin_dashboard.png" alt="Gambar 2.2 Rancangan Dashboard Admin" /><figcaption>Gambar 2.2 — Rancangan Dashboard Admin (4 Kartu KPI, Grafik Penjualan Periodik, Produk Terlaris, Transaksi Terbaru, &amp; Alert Stok).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/10_cashier_dashboard.png" alt="Gambar 2.3 Rancangan Dashboard Kasir" /><figcaption>Gambar 2.3 — Rancangan Dashboard Kasir (Banner Shift Aktif, Akses Cepat POS, KPI Penjualan Pribadi, &amp; Transaksi Terbaru Kasir).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/14_admin_categories.png" alt="Gambar 2.4 Rancangan Manajemen Kategori" /><figcaption>Gambar 2.4 — Rancangan Halaman Manajemen Kategori Produk (Pencarian, Jumlah Produk per Kategori, &amp; Aksi CRUD).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/03_admin_products.png" alt="Gambar 2.5 Rancangan Manajemen Produk" /><figcaption>Gambar 2.5 — Rancangan Halaman Manajemen Produk (Kartu Filter Kondisi Stok, Filter Kategori, Tabel Harga Beli/Jual, &amp; Paginasi).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/04_admin_stocks.png" alt="Gambar 2.6 Rancangan Manajemen Stok" /><figcaption>Gambar 2.6 — Rancangan Halaman Manajemen Stok (Ringkasan Persediaan, Filter Menipis/Habis, Tombol Atur Stok, &amp; Tab Riwayat Pergerakan).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/11_cashier_pos_cart.png" alt="Gambar 2.7 Rancangan Mesin Kasir POS" /><figcaption>Gambar 2.7 — Rancangan Halaman Mesin Kasir (POS) Split-Screen (Kiri: Pencarian/Scan Barcode + Filter Kategori Pill + Grid Produk; Kanan: Panel Keranjang Sticky).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/18_transaction_detail.png" alt="Gambar 2.8 Rancangan Riwayat &amp; Detail Transaksi" /><figcaption>Gambar 2.8 — Rancangan Halaman Detail Transaksi (Rincian Item, Aksi Proses Retur &amp; Batalkan Transaksi, serta Pratinjau Struk Thermal 58mm/80mm).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/07_admin_returns.png" alt="Gambar 2.9 Rancangan Modul Retur Barang" /><figcaption>Gambar 2.9 — Rancangan Halaman Retur Barang (Ringkasan Retur, Pencarian Transaksi Asal, &amp; Tabel Riwayat Retur).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/06_admin_reports.png" alt="Gambar 2.10 Rancangan Laporan Penjualan" /><figcaption>Gambar 2.10 — Rancangan Halaman Laporan Penjualan (Preset Periode, Filter Kasir &amp; Metode Bayar, Ekspor Excel/PDF, KPI, &amp; Grafik Batang).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/15_admin_users.png" alt="Gambar 2.11 Rancangan Manajemen Pengguna" /><figcaption>Gambar 2.11 — Rancangan Halaman Manajemen Pengguna (Daftar Akun, Role Badge, Status Aktif/Nonaktif, &amp; Reset Password).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/08_admin_settings.png" alt="Gambar 2.12 Rancangan Pengaturan Toko &amp; Live Preview Struk" /><figcaption>Gambar 2.12 — Rancangan Halaman Pengaturan Toko (Identitas Toko, Upload Logo, Footer Struk, &amp; Live Preview Struk Thermal).</figcaption></figure>
+<hr />
+<h1>BAB III. IMPLEMENTASI SISTEM (DEVELOPMENT &amp; CODE ANALYSIS)</h1>
+<h2>3.1 Lingkungan Pengembangan (Development Environment)</h2>
+<table>
+<thead>
+<tr>
+<th>Komponen Lingkungan</th>
+<th>Spesifikasi yang Digunakan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sistem Operasi</strong></td>
+<td>Windows (64-bit)</td>
+</tr>
+<tr>
+<td><strong>Web Server &amp; Database</strong></td>
+<td>PHP 8.2.12 (<code>php artisan serve</code> / XAMPP), MySQL 8.0.30 (Laragon) — Database <code>kasirku_pos</code></td>
+</tr>
+<tr>
+<td><strong>Code Editor &amp; Tools</strong></td>
+<td><code>[Diisi sendiri, misal: Visual Studio Code, phpMyAdmin / HeidiSQL, Google Chrome, Composer 2.11, Node.js v24 &amp; npm]</code></td>
+</tr>
+<tr>
+<td><strong>Teknologi Frontend &amp; Backend</strong></td>
+<td><strong>Backend:</strong> Laravel 12, Inertia Laravel v2, Ziggy v2, DomPDF (<code>barryvdh/laravel-dompdf</code>)<br><strong>Frontend:</strong> React 18, TypeScript 5.7, Vite 7, Tailwind CSS v4, Lucide Icons, Zustand, Recharts, Sonner, ExcelJS</td>
+</tr>
+</tbody>
+</table>
+<h2>3.2 Implementasi Autentikasi Multi-Role &amp; Session Guard</h2>
+<p>Sistem menerapkan autentikasi berbasis sesi Laravel (<code>auth</code>) yang dikombinasikan dengan dua <em>middleware</em> kustom: <strong><code>EnsureUserIsActive</code></strong> (memblokir dan mengeluarkan paksa akun yang dinonaktifkan Admin) serta <strong><code>EnsureUserHasRole</code></strong> (membatasi rute <code>/admin/*</code> khusus untuk role <code>admin</code> dan <code>/cashier/*</code> khusus untuk role <code>kasir</code>). Pengguna juga dapat mengakses halaman profil dan mengganti kata sandi sendiri melalui <code>ProfileController</code>.</p>
+<figure class="screenshot-figure"><img src="images/01_login.png" alt="Gambar 3.1 Halaman Login &amp; Pengalihan Otomatis Session Guard" /><figcaption>Gambar 3.1 — Halaman Login yang tampil otomatis ketika URL internal (<code>/admin/dashboard</code>) diakses tanpa sesi login aktif.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/21_rbac_403.png" alt="Gambar 3.2 Bukti Proteksi RBAC HTTP 403 Forbidden" /><figcaption>Gambar 3.2 — Bukti proteksi Middleware RBAC: saat akun role Kasir (<code>kasir1</code>) mencoba mengakses <code>/admin/products</code>, sistem menolak dengan respons <strong>403 | ANDA TIDAK MEMILIKI HAK AKSES KE HALAMAN INI.</strong></figcaption></figure>
+<figure class="screenshot-figure"><img src="images/02_admin_dashboard.png" alt="Gambar 3.3 Pengalihan Role Admin" /><figcaption>Gambar 3.3 — Pengalihan otomatis setelah login role Admin (<code>admin</code> — Gerald Marentek) dengan akses penuh seluruh menu operasional &amp; sistem.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/10_cashier_dashboard.png" alt="Gambar 3.4 Pengalihan Role Kasir" /><figcaption>Gambar 3.4 — Pengalihan otomatis setelah login role Kasir (<code>kasir1</code> — Grace Marentek) dengan menu terbatas pada Dashboard Kasir, Mesin Kasir (POS), dan Riwayat Transaksi pribadi.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/19_profile.png" alt="Gambar 3.5 Halaman Profil Akun &amp; Ubah Password" /><figcaption>Gambar 3.5 — Halaman Profil Akun &amp; Formulir Ubah Password yang dapat diakses oleh Admin maupun Kasir.</figcaption></figure>
+<pre><code class="language-php">// app/Http/Middleware/EnsureUserIsActive.php
+public function handle(Request $request, Closure $next): Response
+{
+    $user = $request-&gt;user();
+
+    if ($user &amp;&amp; ! $user-&gt;is_active) {
+        Auth::logout();
+        $request-&gt;session()-&gt;invalidate();
+        $request-&gt;session()-&gt;regenerateToken();
+
+        return redirect()-&gt;route('login')-&gt;withErrors([
+            'login' =&gt; 'Akun Anda telah dinonaktifkan. Hubungi Administrator.',
+        ]);
+    }
+
+    return $next($request);
+}
+
+// app/Http/Middleware/EnsureUserHasRole.php
+public function handle(Request $request, Closure $next, string ...$roles): Response
+{
+    $user = $request-&gt;user()?-&gt;loadMissing('role');
+
+    if (! $user || ! in_array($user-&gt;role?-&gt;name, $roles, true)) {
+        abort(403, 'Anda tidak memiliki hak akses ke halaman ini.');
+    }
+
+    return $next($request);
+}
+
+// routes/web.php — Penerapan Grup Middleware RBAC
+Route::middleware(['auth', 'active'])-&gt;group(function () {
+    Route::prefix('admin')-&gt;name('admin.')-&gt;middleware('role:admin')-&gt;group(function () {
+        // Rute Dashboard, Kategori, Produk, Stok, Transaksi, Retur, Laporan, User, Pengaturan, Log
+    });
+
+    Route::prefix('cashier')-&gt;name('cashier.')-&gt;middleware('role:kasir')-&gt;group(function () {
+        // Rute Dashboard Kasir, POS, Checkout, dan Riwayat Transaksi Kasir
+    });
+});
+</code></pre>
+<h2>3.3 Implementasi Modul Master Data (CRUD)</h2>
+<p>Seluruh 4 modul pengelolaan master data (<strong>Kategori, Produk, Stok, dan Pengguna</strong>) dikelola oleh Admin melalui controller terpisah dengan validasi <em>server-side</em> dan paginasi (<code>paginate(12)-&gt;withQueryString()</code>):</p>
+<ol>
+<li><strong>Manajemen Kategori (<code>Admin\CategoryController</code>):</strong> Menampilkan daftar kategori beserta jumlah produk (<code>withCount('products')</code>), pencarian, tambah/edit kategori via modal, serta proteksi penghapusan apabila kategori masih dipakai oleh produk.</li>
+<li><strong>Manajemen Produk (<code>Admin\ProductController</code>):</strong> Pencarian nama/SKU/barcode, filter kategori dan kondisi stok (<em>Semua</em>, <em>Aktif</em>, <em>Menipis</em>, <em>Habis</em>), modal form tambah/edit dengan unggah foto produk dan kalkulator estimasi laba kotor live, toggle aktif/nonaktif, serta <em>soft-deactivation</em> agar histori transaksi tetap utuh.</li>
+<li><strong>Manajemen Stok (<code>Admin\StockController</code> &amp; <code>StockService</code>):</strong> Pemantauan stok seluruh produk, filter menipis/habis, pencatatan <code>Stock In</code>, <code>Stock Out</code>, dan <code>Adjustment</code> secara atomik dengan alasan wajib, serta tab <strong>Riwayat Pergerakan Stok</strong> (<code>stock_movements</code>).</li>
+<li><strong>Manajemen Pengguna (<code>Admin\UserController</code>):</strong> CRUD akun Admin &amp; Kasir, pengubahan role, aktif/nonaktifkan akun (dilindungi agar Admin tidak bisa menonaktifkan akun sendiri), dan fitur reset password.</li>
+</ol>
+<figure class="screenshot-figure"><img src="images/14_admin_categories.png" alt="Gambar 3.6 CRUD Manajemen Kategori" /><figcaption>Gambar 3.6 — Modul CRUD Manajemen Kategori dengan pencarian, badge jumlah produk, dan tombol Tambah/Edit/Hapus.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/03_admin_products.png" alt="Gambar 3.7 CRUD Manajemen Produk &amp; Paginasi" /><figcaption>Gambar 3.7 — Modul CRUD Manajemen Produk dengan ringkasan kondisi stok, filter kategori, tombol aksi Edit/Nonaktifkan/Hapus, dan kontrol paginasi.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/16_admin_product_modal.png" alt="Gambar 3.8 Modal Formulir Tambah Produk Baru" /><figcaption>Gambar 3.8 — Modal Formulir Tambah Produk Baru dilengkapi kalkulator estimasi laba kotor otomatis dan unggah foto produk.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/04_admin_stocks.png" alt="Gambar 3.9 Manajemen Persediaan Stok" /><figcaption>Gambar 3.9 — Modul Manajemen Stok Barang dengan indikator kondisi stok (Aman/Menipis/Stok Habis), filter, dan tombol Atur Stok.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/17_stock_history_tab.png" alt="Gambar 3.10 Tab Riwayat Pergerakan Stok" /><figcaption>Gambar 3.10 — Tab Riwayat Pergerakan Stok (<code>stock_movements</code>) yang merekam setiap perubahan stok (Penjualan, Stok Masuk, Stok Keluar, Penyesuaian, Retur) beserta saldo sebelum/sesudah dan pelakunya.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/15_admin_users.png" alt="Gambar 3.11 CRUD Manajemen Pengguna" /><figcaption>Gambar 3.11 — Modul CRUD Manajemen Pengguna (Admin: Gerald Marentek; Kasir: Grace Marentek &amp; Budi Santoso) dengan aksi Edit, Reset Password, dan Toggle Status Aktif.</figcaption></figure>
+<h2>3.4 Implementasi Modul Transaksi &amp; Query Relasi</h2>
+<p>Modul transaksi mengintegrasikan seluruh alur operasional penjualan, riwayat transaksi Admin &amp; Kasir, detail transaksi (beserta aksi pembatalan &amp; retur), dan pengembalian barang melalui relasi antar-tabel MySQL.</p>
+<figure class="screenshot-figure"><img src="images/11_cashier_pos_cart.png" alt="Gambar 3.12 Halaman Mesin Kasir POS" /><figcaption>Gambar 3.12 — Halaman Mesin Kasir (POS) dengan 3 produk terpilih di keranjang belanja (Aqua 600ml, Biskuit Roma Kelapa, Chitato Sapi Panggang — Total Rp 28.500).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/05_admin_transactions.png" alt="Gambar 3.13 Riwayat Transaksi Admin" /><figcaption>Gambar 3.13 — Halaman Riwayat Transaksi Admin yang menggabungkan data seluruh kasir dengan filter nomor transaksi, rentang tanggal, status, dan kasir.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/18_transaction_detail.png" alt="Gambar 3.14 Detail Transaksi, Aksi Retur/Batal &amp; Struk" /><figcaption>Gambar 3.14 — Halaman Detail Transaksi (<code>TRX-20261214-0005</code>) menampilkan daftar item, tombol Proses Retur, Batalkan Transaksi, Cetak Struk, dan pratinjau Struk Thermal 80mm.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/20_cashier_transactions.png" alt="Gambar 3.15 Riwayat Transaksi Kasir Terisolasi" /><figcaption>Gambar 3.15 — Halaman Riwayat Transaksi Kasir yang secara otomatis membatasi data hanya untuk transaksi milik akun yang sedang login (<code>Grace Marentek</code>).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/07_admin_returns.png" alt="Gambar 3.16 Modul Retur Barang" /><figcaption>Gambar 3.16 — Halaman Retur Barang yang terhubung langsung dengan transaksi penjualan asal serta riwayat dokumen retur.</figcaption></figure>
+<h3>A. Query SQL Relasional (JOIN)</h3>
+<p><strong>1. Query Riwayat Transaksi Lengkap &amp; Estimasi Laba Kotor (4 Tabel JOIN):</strong></p>
+<pre><code class="language-sql">SELECT
+    t.id,
+    t.transaction_number,
+    t.transacted_at,
+    t.status,
+    u.name AS cashier_name,
+    p.payment_method,
+    p.amount_paid,
+    p.change_amount,
+    t.total_items,
+    t.total_amount,
+    COALESCE(SUM((td.unit_price_snapshot - td.cost_price_snapshot) * td.quantity), 0) AS gross_profit,
+    GROUP_CONCAT(
+        CONCAT(td.product_name_snapshot, ' (', td.quantity, ' ', td.unit_snapshot, ')')
+        SEPARATOR ', '
+    ) AS daftar_produk
+FROM transactions t
+INNER JOIN users u ON u.id = t.cashier_id
+INNER JOIN payments p ON p.transaction_id = t.id
+INNER JOIN transaction_details td ON td.transaction_id = t.id
+WHERE t.status = 'completed'
+GROUP BY
+    t.id, t.transaction_number, t.transacted_at, t.status,
+    u.name, p.payment_method, p.amount_paid, p.change_amount,
+    t.total_items, t.total_amount
+ORDER BY t.transacted_at DESC;
+</code></pre>
+<p><strong>2. Query Penyesuaian Laba Kotor terhadap Retur Barang (4 Tabel JOIN):</strong></p>
+<pre><code class="language-sql">SELECT
+    COALESCE(SUM(
+        CASE
+            WHEN rd.is_resellable = 1
+                THEN (td.unit_price_snapshot - td.cost_price_snapshot) * rd.quantity
+            ELSE td.unit_price_snapshot * rd.quantity
+        END
+    ), 0) AS return_profit_adjustment
+FROM return_details rd
+INNER JOIN returns r ON r.id = rd.return_id
+INNER JOIN transactions t ON t.id = r.transaction_id
+INNER JOIN transaction_details td ON td.id = rd.transaction_detail_id
+WHERE t.status = 'completed'
+  AND r.returned_at BETWEEN '2026-12-08 00:00:00' AND '2026-12-14 23:59:59';
+</code></pre>
+<h3>B. Analisis Logika Bisnis Krusial (Code Snippet)</h3>
+<pre><code class="language-php">// app/Services/CheckoutService.php
+$existing = Transaction::with(['details', 'payment', 'cashier'])
+    -&gt;where('idempotency_key', $payload['idempotency_key'])
+    -&gt;first();
+
+if ($existing) {
+    return $existing; // Cegah transaksi ganda akibat double-submit
+}
+
+return DB::transaction(function () use ($payload, $cashier) {
+    // Urutkan ID dan kunci baris produk (FOR UPDATE) guna mencegah race condition &amp; deadlock
+    $products = Product::whereIn('id', $productIds)
+        -&gt;orderBy('id')
+        -&gt;lockForUpdate()
+        -&gt;get()
+        -&gt;keyBy('id');
+
+    foreach ($productIds as $productId) {
+        $product = $products-&gt;get($productId);
+        $qty = $quantitiesByProduct[$productId];
+
+        if (! $product || ! $product-&gt;is_active) {
+            throw ValidationException::withMessages([
+                'items' =&gt; &quot;Produk sedang tidak aktif dan tidak dapat dijual.&quot;,
+            ]);
+        }
+
+        if ($product-&gt;stock &lt; $qty) {
+            throw ValidationException::withMessages([
+                'items' =&gt; &quot;Stok \&quot;{$product-&gt;name}\&quot; tidak mencukupi (tersisa {$product-&gt;stock}).&quot;,
+            ]);
+        }
+        // Hitung subtotal sepenuhnya di sisi server &amp; simpan snapshot harga beli/jual
+        $subtotal += $product-&gt;selling_price * $qty;
+    }
+
+    // Validasi nominal pembayaran tunai di sisi server
+    if ($paymentMethod === PaymentMethod::CASH &amp;&amp; $amountPaid &lt; $totalAmount) {
+        throw ValidationException::withMessages([
+            'amount_paid' =&gt; 'Nominal uang tunai kurang dari total pembayaran.',
+        ]);
+    }
+    // Simpan transactions, transaction_details (snapshot), payments, kurangi stok &amp; catat stock_movements
+});
+</code></pre>
+<p><strong>Penjelasan Cara Kerja Kode:</strong></p>
+<ol>
+<li><strong>Pencegahan Transaksi Ganda (<em>Idempotency</em>):</strong> Sebelum memulai penyimpanan, sistem memeriksa apakah <code>idempotency_key</code> (UUID unik per sesi checkout dari frontend) sudah pernah diproses. Jika ya, sistem langsung mengembalikan transaksi yang sudah ada tanpa membuat duplikat atau memotong stok dua kali.</li>
+<li><strong>Transaksi Atomik &amp; Penguncian Stok (<code>DB::transaction</code> + <code>lockForUpdate</code>):</strong> Seluruh proses dibungkus transaksi database ACID. Baris produk dikunci secara terurut berdasarkan <code>id</code> agar ketika dua kasir menjual produk yang sama di detik yang sama, tidak terjadi <em>race condition</em> stok minus maupun <em>deadlock</em>.</li>
+<li><strong>Validasi &amp; Kalkulasi Sisi Server:</strong> Sistem memverifikasi status aktif produk, ketersediaan stok (<code>stock &gt;= qty</code>), dan menghitung ulang seluruh subtotal, total bayar, serta uang kembalian langsung dari harga database (tidak mempercayai perhitungan dari sisi klien).</li>
+<li><strong>Snapshot Harga &amp; Audit Stok:</strong> Harga beli (<code>cost_price_snapshot</code>) dan harga jual (<code>unit_price_snapshot</code>) disimpan permanen pada <code>transaction_details</code> agar perubahan harga di masa depan tidak merusak laporan historis, kemudian stok dikurangi dan setiap pergerakan dicatat pada <code>stock_movements</code>. Mekanisme transaksi atomik dan penguncian serupa juga diterapkan pada <code>TransactionCancellationService</code> (pengembalian sisa stok saat pembatalan) dan <code>ReturnService</code> (validasi batas sisa retur serta pembaruan stok khusus barang layak jual).</li>
+</ol>
+<h2>3.5 Implementasi Interaktivitas Frontend &amp; Modul Pelaporan</h2>
+<p>Pada sisi antarmuka, <strong>React + TypeScript</strong> digunakan untuk menghadirkan pengalaman kasir dan admin yang interaktif tanpa memuat ulang halaman:</p>
+<ul>
+<li><strong>State Keranjang &amp; Validasi Real-Time (<code>useCartStore.ts</code>):</strong> Memastikan kuantitas di keranjang tidak melampaui stok tersedia, menghitung subtotal/total instan, dan otomatis merotasi <code>idempotencyKey</code> setelah transaksi sukses.</li>
+<li><strong>Pencarian Cepat, Barcode Ready &amp; Audio Beep (<code>Pos.tsx</code>):</strong> Mendukung <em>live filtering</em> nama/SKU/barcode, <em>keyboard shortcut</em> (<code>F1</code> fokus kolom cari, <code>Enter</code> tambah produk cocok, <code>F2</code> buka modal pembayaran), tombol uang cepat (<em>Uang Pas</em>, Rp20.000, Rp50.000, Rp100.000), serta umpan balik audio <em>beep</em> berbasis <em>Web Audio API</em>.</li>
+<li><strong>Cetak Struk Thermal, Pelaporan, Pengaturan &amp; Audit Log:</strong> Struk dapat dipratinjau dan dicetak dalam ukuran <code>58mm</code> atau <code>80mm</code> melalui aturan CSS <code>@media print</code>. Modul Laporan Penjualan menyediakan grafik perbandingan pendapatan bersih vs estimasi laba kotor harian (Recharts), filter periode/kasir/metode bayar, serta ekspor dokumen <strong>PDF (DomPDF)</strong> dan <strong>Excel multi-sheet <code>.xlsx</code> (ExcelJS)</strong>.</li>
+</ul>
+<figure class="screenshot-figure"><img src="images/12_pos_payment_modal.png" alt="Gambar 3.17 Modal Pembayaran Interaktif &amp; Kembalian Real-Time" /><figcaption>Gambar 3.17 — Modal Pembayaran dengan pilihan metode Tunai/QRIS/Transfer, tombol nominal cepat, dan perhitungan kembalian otomatis secara real-time (Rp 50.000 − Rp 28.500 = Rp 21.500).</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/13_pos_receipt_modal.png" alt="Gambar 3.18 Modal Transaksi Berhasil &amp; Struk Thermal 58mm/80mm" /><figcaption>Gambar 3.18 — Modal Transaksi Berhasil (<code>TRX-20261214-0007</code>) menampilkan Struk Thermal siap cetak dengan pilihan ukuran kertas 58mm / 80mm.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/06_admin_reports.png" alt="Gambar 3.19 Halaman Laporan Penjualan &amp; Ekspor PDF/Excel" /><figcaption>Gambar 3.19 — Halaman Laporan Penjualan lengkap dengan filter periode, grafik batang harian (Recharts), ringkasan retur, dan tombol Ekspor Excel (.xlsx) &amp; PDF.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/08_admin_settings.png" alt="Gambar 3.20 Pengaturan Toko &amp; Live Preview Struk" /><figcaption>Gambar 3.20 — Halaman Pengaturan Toko dengan pembaruan pratinjau struk secara real-time saat mengetik nama, alamat (<code>Cimanggis, Depok</code>), telepon, atau mengunggah logo.</figcaption></figure>
+<figure class="screenshot-figure"><img src="images/09_admin_activity_logs.png" alt="Gambar 3.21 Riwayat Aktivitas Sistem (Audit Log)" /><figcaption>Gambar 3.21 — Halaman Riwayat Aktivitas Sistem (<em>Audit Log</em>) dengan filter modul, pengguna, tanggal, pencarian, serta tombol inspeksi data JSON.</figcaption></figure>
+<hr />
+<h1>BAB IV. PENGUJIAN SISTEM (BLACK BOX TESTING)</h1>
+<p>Pengujian fungsional dilakukan menggunakan metode <strong>Black Box Testing</strong> yang berfokus pada kesesuaian antara masukan (<em>input</em>) pengguna dan keluaran (<em>output</em>) sistem, dilengkapi pengujian otomatis menggunakan <strong>PHPUnit</strong> untuk memastikan konsistensi logika bisnis.</p>
+<h2>4.1 Identitas &amp; Lingkungan Pengujian</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter Pengujian</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nama Aplikasi yang Diuji</strong></td>
+<td>Aplikasi Point of Sale (POS) Retail &amp; Minimarket — <em>KasirKu POS</em></td>
+</tr>
+<tr>
+<td><strong>Alamat / URL Pengujian</strong></td>
+<td><code>http://127.0.0.1:8000</code></td>
+</tr>
+<tr>
+<td><strong>Tanggal Pengujian</strong></td>
+<td><code>[Diisi sendiri]</code></td>
+</tr>
+<tr>
+<td><strong>Perangkat, OS &amp; Browser</strong></td>
+<td><code>[Diisi sendiri, misal: Laptop Windows 64-bit, Google Chrome]</code></td>
+</tr>
+<tr>
+<td><strong>Akun Uji yang Digunakan</strong></td>
+<td>Admin (<code>admin</code> — Gerald Marentek), Kasir 1 (<code>kasir1</code> — Grace Marentek), Kasir 2 (<code>kasir2</code> — Budi Santoso)</td>
+</tr>
+</tbody>
+</table>
+<h2>4.2 Tabel Skenario &amp; Hasil Pengujian (Test Case Execution)</h2>
+<table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Modul / Fitur</th>
+<th>Skenario &amp; Data Uji</th>
+<th>Hasil yang Diharapkan</th>
+<th>Hasil Aktual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TC-01</strong></td>
+<td>Autentikasi Login Multi-Role</td>
+<td>Input username <code>admin</code> / <code>kasir1</code> dan password valid lalu klik <strong>Masuk ke Aplikasi</strong>.</td>
+<td>Login berhasil; <code>admin</code> diarahkan ke <code>/admin/dashboard</code> dan <code>kasir1</code> diarahkan ke <code>/cashier/dashboard</code>.</td>
+<td>Sesuai harapan; kedua role masuk dan diarahkan ke dashboard masing-masing.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-02</strong></td>
+<td>Validasi Akun Nonaktif</td>
+<td>Nonaktifkan akun <code>kasir2</code> melalui menu Pengguna, lalu coba login dengan akun <code>kasir2</code>.</td>
+<td>Login ditolak, muncul pesan akun telah dinonaktifkan, sesi tidak terbentuk.</td>
+<td>Sesuai harapan; sistem menolak login dan menampilkan pesan error validasi.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-03</strong></td>
+<td>Proteksi Session Guard &amp; RBAC</td>
+<td>(1) Akses <code>/admin/dashboard</code> tanpa login.<br>(2) Login sebagai <code>kasir1</code> lalu akses <code>/admin/products</code>, <code>/admin/settings</code>, dan <code>/admin/activity-logs</code>.</td>
+<td>(1) Redirect otomatis ke <code>/login</code>.<br>(2) Sistem menolak akses dengan halaman <strong>403 Forbidden</strong>.</td>
+<td>Sesuai harapan; guest diarahkan ke login dan kasir mendapat 403 Forbidden (Gambar 3.2).</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-04</strong></td>
+<td>Profil &amp; Ubah Password</td>
+<td>Buka <code>/profile</code>, masukkan password saat ini &amp; password baru minimal 6 karakter lalu simpan.</td>
+<td>Profil tampil akurat dan password berhasil diperbarui dengan validasi <code>current_password</code>.</td>
+<td>Sesuai harapan; data profil tampil dan password terbarui dengan hash bcrypt.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-05</strong></td>
+<td>CRUD Kategori &amp; Proteksi Hapus</td>
+<td>Tambah kategori baru, edit deskripsi, lalu coba hapus kategori yang masih dipakai produk.</td>
+<td>Tambah &amp; edit berhasil; penghapusan kategori yang masih dipakai ditolak dengan pesan peringatan.</td>
+<td>Sesuai harapan; kategori terproteksi dari penghapusan selama masih memiliki produk.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-06</strong></td>
+<td>CRUD Produk &amp; Soft-Deactivation</td>
+<td>Tambah produk baru via modal (dengan SKU unik &amp; harga jual &gt; 0); coba hapus produk yang sudah pernah terjual.</td>
+<td>Produk baru tersimpan dengan stok awal tercatat; produk ber-riwayat dinonaktifkan (<code>is_active = false</code>), bukan dihapus permanen.</td>
+<td>Sesuai harapan; CRUD produk &amp; proteksi riwayat berjalan sesuai aturan bisnis.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-07</strong></td>
+<td>Manajemen Stok &amp; Riwayat Mutasi</td>
+<td>Lakukan <code>Stock In</code> (+10 unit) dengan alasan <code>&quot;Restock mingguan&quot;</code> lalu cek tab Riwayat Pergerakan.</td>
+<td>Stok produk bertambah 10 unit dan tercatat di <code>stock_movements</code> lengkap dengan stok sebelum/sesudah &amp; pelaku.</td>
+<td>Sesuai harapan; saldo stok dan log pergerakan tercatat akurat (Gambar 3.10).</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-08</strong></td>
+<td>Manajemen Pengguna &amp; Reset Password</td>
+<td>Tambah akun kasir baru, ubah role/nama, reset password, dan coba nonaktifkan akun sendiri.</td>
+<td>Operasi user lain berhasil; menonaktifkan akun sendiri ditolak oleh server.</td>
+<td>Sesuai harapan; seluruh aksi manajemen pengguna dan proteksi self-deactivate berjalan baik.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-09</strong></td>
+<td>Transaksi POS, Kembalian &amp; Struk Thermal</td>
+<td>Login <code>kasir1</code>, pilih 3 produk (Total Rp28.500), bayar Tunai Rp50.000, lalu cetak struk.</td>
+<td>Transaksi tersimpan (<code>TRX-...</code>), kembalian Rp21.500, stok berkurang otomatis, snapshot harga tersimpan, dan modal Struk Thermal (58mm/80mm) muncul.</td>
+<td>Sesuai harapan; transaksi <code>TRX-20261214-0007</code> sukses, stok berkurang &amp; struk tampil (Gambar 3.17–3.18).</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-10</strong></td>
+<td>Validasi Stok Tidak Cukup &amp; Produk Nonaktif</td>
+<td>Coba proses checkout melebihi stok tersedia atau menggunakan produk berstatus nonaktif.</td>
+<td>Sistem menolak transaksi, menampilkan pesan peringatan, transaksi tidak tersimpan, dan stok tidak berubah.</td>
+<td>Sesuai harapan; transaksi gagal atomik dan saldo stok tetap utuh.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-11</strong></td>
+<td>Anti Transaksi Ganda (<em>Idempotency</em>)</td>
+<td>Kirim permintaan checkout dua kali berturut-turut dengan <code>idempotency_key</code> yang sama.</td>
+<td>Hanya 1 transaksi tercatat di database dan stok hanya berkurang 1 kali.</td>
+<td>Sesuai harapan; tidak terjadi duplikasi transaksi maupun pemotongan stok ganda.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-12</strong></td>
+<td>Isolasi Riwayat Transaksi Kasir</td>
+<td>Login sebagai <code>kasir2</code>, lalu coba membuka URL detail transaksi milik <code>kasir1</code>.</td>
+<td>Sistem menolak akses (HTTP 403) karena transaksi bukan milik kasir tersebut.</td>
+<td>Sesuai harapan; setiap kasir hanya dapat melihat riwayat dan detail transaksi miliknya sendiri.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-13</strong></td>
+<td>Pembatalan Transaksi</td>
+<td><code>kasir1</code> mengajukan pembatalan dengan alasan; Admin menolak, lalu membatalkan transaksi secara resmi.</td>
+<td>Status berubah <code>cancel_requested</code> → <code>completed</code> → <code>cancelled</code>; sisa stok kembali otomatis, pembayaran <code>refunded</code>, data tetap tersimpan di DB.</td>
+<td>Sesuai harapan; alur pengajuan, penolakan, persetujuan, dan pengembalian stok berjalan akurat.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-14</strong></td>
+<td>Retur Barang &amp; Dampak Laporan</td>
+<td>Admin meretur 2 item layak jual dan 1 item rusak; coba retur melebihi sisa qty beli.</td>
+<td>Retur berlebih ditolak; item layak jual menambah stok (+2), item rusak tidak menambah stok; pendapatan bersih &amp; laba kotor di laporan otomatis terkoreksi.</td>
+<td>Sesuai harapan; validasi batas retur, pembaruan stok selektif, dan koreksi laporan akurat.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-15</strong></td>
+<td>Laporan Penjualan &amp; Ekspor PDF/Excel</td>
+<td>Filter laporan berdasarkan periode/kasir/metode lalu klik <strong>Ekspor Excel (.xlsx)</strong> dan <strong>Ekspor PDF</strong>.</td>
+<td>File <code>.xlsx</code> (4 sheet terformat) dan file <code>.pdf</code> (A4 siap cetak) berhasil diunduh sesuai filter aktif.</td>
+<td>Sesuai harapan; kedua format laporan terunduh lengkap dan akurat.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-16</strong></td>
+<td>Pengaturan Toko &amp; Riwayat Aktivitas</td>
+<td>Perbarui alamat toko menjadi <code>Cimanggis, Depok</code>, simpan, lalu cek halaman Struk &amp; Log Aktivitas.</td>
+<td>Identitas toko langsung berubah di Login, Struk Thermal, dan PDF; seluruh aktivitas terekam di Log Aktivitas.</td>
+<td>Sesuai harapan; perubahan tersinkronisasi di seluruh halaman dan tercatat di audit log.</td>
+<td><strong>Lulus</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>4.3 Daftar Temuan Bug (Bug Report)</h2>
+<p><em>Tidak ada bug yang tersisa selama proses pengujian akhir aplikasi.</em><br />
+Seluruh kendala teknis saat tahap integrasi (seperti konsistensi tipe data, validasi akses antar-role, dan penyesuaian perhitungan laba kotor terhadap retur) telah diperbaiki dan diverifikasi melalui 16 skenario <em>Black Box Testing</em> serta 10 pengujian otomatis PHPUnit (<strong>86 assertions — 100% pass</strong>).</p>
+<h2>4.4 Rekapitulasi Hasil Pengujian</h2>
+<table>
+<thead>
+<tr>
+<th>Total Test Case</th>
+<th>Jumlah Lulus (Pass)</th>
+<th>Jumlah Gagal (Fail)</th>
+<th>Persentase Kelulusan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>16</strong></td>
+<td><strong>16</strong></td>
+<td><strong>0</strong></td>
+<td><strong>100%</strong> (16 ÷ 16 × 100%)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>BAB V. PENUTUP</h1>
+<h2>5.1 Kesimpulan</h2>
+<p>Pengembangan aplikasi web <strong>Point of Sale (POS) Retail &amp; Minimarket — KasirKu POS</strong> telah berhasil diselesaikan secara menyeluruh mulai dari tahap analisis permasalahan operasional toko, perancangan basis data relasional 12 tabel yang menjaga integritas data historis, hingga implementasi seluruh fitur inti (Phase 1 MVP) dan fitur penyempurnaan (Phase 2) menggunakan <strong>Laravel 12, Inertia.js, React (TypeScript), Tailwind CSS, dan MySQL</strong>. Mekanisme keamanan <em>multi-role</em> (Admin dan Kasir), transaksi atomik dengan penguncian stok (<code>lockForUpdate</code>), <em>idempotency key</em>, <em>snapshot</em> harga beli/jual, pembatalan transaksi, retur barang, cetak struk thermal 58mm/80mm, pengaturan toko, audit log, serta ekspor laporan PDF dan Excel telah berjalan sesuai spesifikasi kebutuhan. Berdasarkan hasil pengujian <em>Black Box Testing</em> pada 16 skenario lengkap dan 10 <em>suite</em> uji otomatis PHPUnit (86 <em>assertions</em>), aplikasi mencapai tingkat kelulusan <strong>100%</strong> dan siap digunakan untuk mendukung operasional transaksi toko retail secara cepat, akurat, dan terstruktur.</p>
+<h2>5.2 Saran Pengembangan Selanjutnya</h2>
+<ul>
+<li><strong>Pengembangan Fitur Fungsional:</strong> Menambahkan modul <strong>Phase 3</strong> sesuai peta jalan PRD, antara lain <strong>Manajemen Shift Kasir</strong> (buka/tutup shift &amp; rekonsiliasi selisih kas laci), <strong>Sistem Diskon &amp; Promosi</strong>, <strong>Manajemen Supplier &amp; Pembelian Barang (Restock/PO)</strong>, <strong>Manajemen Pelanggan</strong>, dukungan <strong>Multi-Cabang</strong>, serta integrasi <strong>Payment Gateway</strong> (QRIS dinamis otomatis).</li>
+<li><strong>Peningkatan Keamanan &amp; Arsitektur:</strong> Menerapkan <em>automated scheduled database backup</em> harian, <em>rate limiting</em> khusus pada halaman login untuk mencegah <em>brute-force</em>, optimasi <em>dynamic import / code-splitting</em> pada modul ekspor ExcelJS agar ukuran bundel halaman laporan semakin ringan, serta <em>deployment</em> produksi menggunakan HTTPS dan <em>reverse proxy</em> Nginx.</li>
+</ul>
+<hr />
+<h1>LAMPIRAN</h1>
+<h2>Lampiran 1: Rekapitulasi Bukti Tangkapan Layar Pengujian (Black Box Testing)</h2>
+<p>Seluruh bukti tangkapan layar eksekusi pengujian terlampir pada Bab III dan dipetakan secara berurutan terhadap 16 skenario pengujian (<em>TC-01</em> s/d <em>TC-16</em>) berikut:</p>
+<table>
+<thead>
+<tr>
+<th>Kode Uji</th>
+<th>Modul / Fitur yang Diuji</th>
+<th>Bukti Tangkapan Layar</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TC-01</strong></td>
+<td>Autentikasi Login Multi-Role (Admin &amp; Kasir)</td>
+<td>Gambar 3.1, Gambar 3.3, Gambar 3.4</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-02</strong></td>
+<td>Validasi Penolakan Akun Nonaktif</td>
+<td>Gambar 3.1, Gambar 3.11</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-03</strong></td>
+<td>Proteksi Session Guard &amp; RBAC (HTTP 403)</td>
+<td>Gambar 3.1, Gambar 3.2</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-04</strong></td>
+<td>Profil Akun &amp; Ubah Password</td>
+<td>Gambar 3.5</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-05</strong></td>
+<td>CRUD Manajemen Kategori &amp; Proteksi Hapus</td>
+<td>Gambar 3.6</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-06</strong></td>
+<td>CRUD Manajemen Produk &amp; <em>Soft-Deactivation</em></td>
+<td>Gambar 3.7, Gambar 3.8</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-07</strong></td>
+<td>Manajemen Stok &amp; Riwayat Pergerakan (<code>stock_movements</code>)</td>
+<td>Gambar 3.9, Gambar 3.10</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-08</strong></td>
+<td>Manajemen Pengguna &amp; Reset Password</td>
+<td>Gambar 3.11</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-09</strong></td>
+<td>Transaksi POS, Kalkulasi Kembalian &amp; Struk Thermal</td>
+<td>Gambar 3.12, Gambar 3.17, Gambar 3.18</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-10</strong></td>
+<td>Validasi Stok Tidak Cukup &amp; Produk Nonaktif</td>
+<td>Gambar 3.12 (validasi server &amp; PHPUnit)</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-11</strong></td>
+<td>Pencegahan Transaksi Ganda (<em>Idempotency Key</em>)</td>
+<td>Gambar 3.18 (validasi server &amp; PHPUnit)</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-12</strong></td>
+<td>Isolasi Riwayat Transaksi Kasir</td>
+<td>Gambar 3.15</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-13</strong></td>
+<td>Alur Pembatalan Transaksi &amp; Pengembalian Stok</td>
+<td>Gambar 3.13, Gambar 3.14</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-14</strong></td>
+<td>Retur Barang &amp; Penyesuaian Laporan</td>
+<td>Gambar 3.14, Gambar 3.16</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-15</strong></td>
+<td>Laporan Penjualan &amp; Ekspor PDF / Excel (<code>.xlsx</code>)</td>
+<td>Gambar 3.19</td>
+<td><strong>Lulus</strong></td>
+</tr>
+<tr>
+<td><strong>TC-16</strong></td>
+<td>Pengaturan Toko &amp; Riwayat Aktivitas (<em>Audit Log</em>)</td>
+<td>Gambar 3.20, Gambar 3.21</td>
+<td><strong>Lulus</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Lampiran 2: Repository Kode Sumber &amp; Dump Basis Data</h2>
+<ul>
+<li><strong>Tautan Repository Kode Sumber (<em>Source Code</em>):</strong> <code>[Diisi tautan repository GitHub/GitLab Anda]</code></li>
+<li><strong>File Dump Basis Data:</strong> <code>database/kasirku_pos.sql</code> (diekspor langsung dari MySQL <code>kasirku_pos</code> berisi seluruh skema 12 tabel beserta data aktual).</li>
+</ul>
+
+</body>
+</html>
